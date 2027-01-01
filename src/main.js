@@ -3,11 +3,14 @@ import '@fontsource/vazirmatn/500.css';
 import '@fontsource/vazirmatn/700.css';
 
 import Alpine from 'alpinejs'
-import meeting36 from './اسلایدشو/meeting-36.webp'
-import meeting37 from './اسلایدشو/meeting-37.webp'
-import meeting38 from './اسلایدشو/meeting-38.webp'
-import meeting39 from './اسلایدشو/meeting-39.webp'
-import meeting40 from './اسلایدشو/meeting-40.webp'
+import meeting36 from './slidshow/meeting-36.webp'
+import meeting37 from './slidshow/meeting-37.webp'
+import meeting38 from './slidshow/meeting-38.webp'
+import meeting39 from './slidshow/meeting-39.webp'
+import meeting40 from './slidshow/meeting-40.webp'
+import loginModernImage from './slidshow/login-modern.webp'
+import loginArchitectureImage from './slidshow/login-architecture.webp'
+import loginDigitalImage from './slidshow/login-digital.webp'
 
 window.Alpine = Alpine
 
@@ -365,4 +368,102 @@ function initializeLocalPersianDateTime() {
 }
 
 initializeLocalPersianDateTime()
+
+
+Alpine.data('loginPage', () => ({
+  mode: 'password',
+  step: 'login',
+  passwordVisible: false,
+  remember: false,
+  phone: '',
+  password: '',
+  otp: ['', '', '', '', '', ''],
+  error: '',
+  notice: '',
+  activeSlide: 0,
+  slideTimer: null,
+  slides: [
+    { src: loginModernImage, kicker: 'همراه مهندسین ساری', title: 'ارتباطی روشن برای جامعه‌ای حرفه‌ای', text: 'دسترسی ساده‌تر به خدمات، اطلاعیه‌ها و مسیرهای ارتباطی کانون.' },
+    { src: loginArchitectureImage, kicker: 'حضور و همدلی', title: 'کانون؛ خانهٔ گفت‌وگو و همکاری', text: 'باخبر بمانید و در جریان برنامه‌ها و رویدادهای کانون قرار بگیرید.' },
+    { src: loginDigitalImage, kicker: 'سامانه جامع کانون', title: 'خدمات کانون، یکجا و منسجم', text: 'پنل کاربری شما برای پیگیری درخواست‌ها و استفاده از خدمات در حال آماده‌سازی است.' },
+  ],
+  init() {
+    this.slideTimer = window.setInterval(() => { this.activeSlide = (this.activeSlide + 1) % this.slides.length }, 5500)
+  },
+  destroy() { if (this.slideTimer) window.clearInterval(this.slideTimer) },
+  normalizeDigits(value) {
+    return String(value).replace(/[۰-۹]/g, d => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d))).replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
+  },
+  // The input holds ten subscriber digits; +98 is displayed separately.
+  normalizePhone(value) {
+    const digits = this.normalizeDigits(value).replace(/\D/g, '')
+    if (/^0098\d{10}$/.test(digits)) return digits.slice(4)
+    if (/^98\d{10}$/.test(digits)) return digits.slice(2)
+    if (digits.startsWith('0') && !digits.startsWith('00')) return digits.slice(1)
+    return digits
+  },
+  updatePhone(value) {
+    const phone = this.normalizePhone(value)
+    // Never silently truncate an overlong pasted number into a valid one.
+    this.phone = phone.length > 10 ? '' : phone
+    this.error = phone.length > 10 ? 'شماره موبایل باید ۱۰ رقم، بدون صفر ابتدایی و با شروع ۹ باشد.' : ''
+    this.notice = ''
+  },
+  phoneInput(event) {
+    this.updatePhone(event.target.value)
+    event.target.value = this.phone
+  },
+  phonePaste(event) {
+    event.preventDefault()
+    this.updatePhone(event.clipboardData.getData('text'))
+    event.target.value = this.phone
+  },
+  validPhone() { return /^9\d{9}$/.test(this.phone) },
+  // Future backend adapters can use either canonical format without changing the UI.
+  get internationalPhone() { return this.validPhone() ? '+98' + this.phone : '' },
+  get nationalPhone() { return this.validPhone() ? '0' + this.phone : '' },
+  setMode(mode) {
+    this.mode = mode
+    this.error = ''
+    this.notice = ''
+    this.step = 'login'
+  },
+  submitPassword() {
+    this.error = ''
+    if (!this.validPhone()) { this.error = 'شماره موبایل باید ۱۰ رقم، بدون صفر ابتدایی و با شروع ۹ باشد.'; this.$refs.phone?.focus(); return }
+    if (this.password.length < 6) { this.error = 'رمز عبور باید حداقل ۶ کاراکتر باشد.'; this.$refs.password?.focus(); return }
+    this.notice = 'اتصال به سرویس احراز هویت هنوز فعال نشده است؛ فرم برای اتصال آینده آماده است.'
+  },
+  requestOtp() {
+    this.error = ''
+    this.notice = ''
+    if (!this.validPhone()) { this.error = 'شماره موبایل باید ۱۰ رقم، بدون صفر ابتدایی و با شروع ۹ باشد.'; this.$refs.phone?.focus(); return }
+    this.step = 'otp'
+    this.notice = 'این مرحله فقط رابط کاربری تأیید کد است؛ در نسخه فعلی هیچ پیامکی ارسال نمی‌شود. ارسال واقعی پیامک پس از اتصال بک‌اند انجام خواهد شد.'
+    this.$nextTick(() => window.requestAnimationFrame(() => document.getElementById('otp-0')?.focus()))
+  },
+  editPhone() { this.step = 'login'; this.otp = ['', '', '', '', '', '']; this.error = ''; this.notice = ''; this.$nextTick(() => window.requestAnimationFrame(() => this.$refs.phone?.focus())) },
+  otpInput(index, event) {
+    const value = this.normalizeDigits(event.target.value).replace(/\D/g, '').slice(-1)
+    this.otp[index] = value
+    event.target.value = value
+    this.error = ''
+    if (value && index < 5) document.getElementById(`otp-${index + 1}`)?.focus()
+  },
+  otpKey(index, event) {
+    if (event.key === 'Backspace' && !this.otp[index] && index > 0) { this.otp[index - 1] = ''; document.getElementById(`otp-${index - 1}`)?.focus() }
+  },
+  otpPaste(event) {
+    event.preventDefault()
+    const value = this.normalizeDigits((event.clipboardData || window.clipboardData).getData('text')).replace(/\D/g, '').slice(0, 6)
+    value.split('').forEach((digit, index) => { this.otp[index] = digit; const input = document.getElementById(`otp-${index}`); if (input) input.value = digit })
+    document.getElementById(`otp-${Math.min(value.length, 5)}`)?.focus()
+  },
+  verifyOtp() {
+    this.error = ''
+    if (this.otp.join('').length !== 6) { this.error = 'کد تأیید باید شامل ۶ رقم باشد.'; return }
+    this.notice = 'بررسی واقعی کد پس از اتصال به سرویس احراز هویت انجام خواهد شد.'
+  },
+}))
+
 Alpine.start()

@@ -1,0 +1,58 @@
+<div class="application-page" x-data="listPage(document.body.dataset.key)">
+  <p class="demo-flag" x-show="$store.app.demo" x-cloak>داده آزمایشی — این ردیف‌ها واقعی نیستند</p>
+  <section class="application-page-intro">
+    <p class="application-page-kicker" x-text="document.body.dataset.kicker"></p>
+    <h2 class="application-page-title" x-text="document.body.dataset.title"></h2>
+    <p class="application-page-summary" x-text="document.body.dataset.summary"></p>
+  </section>
+  <p class="notice" :class="'is-' + flash?.kind" role="status" x-show="flash" x-text="flash?.message" x-cloak></p>
+  <section class="data-card">
+    <div class="chip-row" x-show="cfg.views"><template x-for="(v, k) in cfg.views || {}" :key="k"><a class="chip" :class="{ 'is-active': viewKey === k }" :href="'?view=' + k" x-text="v.label"></a></template></div>
+    <form class="data-toolbar" @submit.prevent="refilter()">
+      <label class="page-search"><input type="search" x-model="q" @input.debounce.400ms="refilter()" :placeholder="'جست‌وجو: ' + cfg.search" :aria-label="'جست‌وجو: ' + cfg.search"></label>
+      <label class="filter-control" x-show="cfg.statuses">وضعیت<select x-model="status" @change="refilter()"><option value="">همه</option><template x-for="(l, k) in cfg.statuses || {}" :key="k"><option :value="k" x-text="l"></option></template></select></label>
+      <template x-for="x in cfg.extraFilters || []" :key="x.name"><label class="filter-control"><span x-text="x.label"></span><input type="text" x-model="extra[x.name]" @change="refilter()"></label></template>
+      <template x-if="cfg.dates"><div class="filter-control"><span x-text="cfg.dates"></span><input type="text" x-model="from" placeholder="از ۱۴۰۵/۰۱/۰۱" aria-label="از تاریخ"><input type="text" x-model="to" placeholder="تا ۱۴۰۵/۱۲/۲۹" aria-label="تا تاریخ"><button type="submit" class="chip">اعمال</button></div></template>
+      <button type="button" class="chip" x-show="filtered" @click="reset()">پاک‌کردن فیلترها</button>
+      <span class="toolbar-spacer"></span>
+      <template x-if="cfg.create && $store.app.can(cfg.create.perm) && cfg.create.href"><a class="page-button" :href="cfg.create.href" x-text="cfg.create.label"></a></template>
+      <template x-if="cfg.create && $store.app.can(cfg.create.perm) && !cfg.create.href"><button type="button" class="page-button" @click="openForm()" x-text="cfg.create.label"></button></template>
+    </form>
+    <p class="notice is-error" x-show="dateError" x-text="dateError" x-cloak></p>
+    <div class="table-scroll" tabindex="0">
+      <table class="records-table stack-table">
+        <thead><tr><template x-for="c in cfg.columns" :key="c.key"><th scope="col" :aria-sort="sort === c.key ? (dir === 'asc' ? 'ascending' : 'descending') : null"><button type="button" class="th-sort" @click="sortBy(c.key)"><span x-text="c.label"></span> <span x-text="sort === c.key ? (dir === 'asc' ? '▲' : '▼') : '↕'"></span></button></th></template><th scope="col" x-show="cfg.actions.length">عملیات</th></tr></thead>
+        <tbody x-show="state === 'ready'"><template x-for="row in rows" :key="row.id"><tr>
+          <template x-for="c in cfg.columns" :key="c.key"><td :data-label="c.label"><span :class="{ 'status-pill': c.type === 'status' }" x-text="cell(row, c)"></span></td></template>
+          <td data-label="عملیات" x-show="cfg.actions.length"><div class="row-actions"><template x-for="a in actionsFor(row)" :key="a.label">
+            <span style="display:contents"><template x-if="a.type === 'link'"><a :href="hrefFor(a, row)" x-text="a.label"></a></template><template x-if="a.type !== 'link'"><button type="button" :class="{ 'is-danger': a.type === 'delete' }" @click="act(a, row)" x-text="a.label"></button></template></span>
+          </template></div></td>
+        </tr></template></tbody>
+      </table>
+    </div>
+    <div class="state-box" x-show="state === 'loading'"><span class="state-spinner"></span>در حال بارگذاری…</div>
+    <div class="state-box" x-show="state === 'disconnected'" x-cloak><strong>آماده اتصال به بک‌اند</strong>این فهرست پس از اتصال به سرویس سرور پر می‌شود.</div>
+    <div class="state-box is-error" x-show="state === 'error'" x-cloak><strong>خطا در دریافت داده</strong><span x-text="error"></span><button type="button" class="chip" @click="fetch()">تلاش دوباره</button></div>
+    <div class="state-box" x-show="state === 'ready' && !rows.length" x-cloak><strong x-text="filtered ? 'نتیجه‌ای با این فیلتر پیدا نشد' : 'هنوز موردی ثبت نشده است'"></strong></div>
+    <div class="table-footer" x-show="state === 'ready'">
+      <span x-text="'تعداد نتایج: ' + new Intl.NumberFormat('fa-IR').format(total)"></span>
+      <div class="pagination"><button type="button" @click="go(page - 1)" :disabled="page === 1" aria-label="صفحه قبل">‹</button><button type="button" class="selected" x-text="new Intl.NumberFormat('fa-IR').format(page)"></button><span x-text="'از ' + new Intl.NumberFormat('fa-IR').format(pages)"></span><button type="button" @click="go(page + 1)" :disabled="page >= pages" aria-label="صفحه بعد">›</button></div>
+    </div>
+  </section>
+
+  <section class="data-card" x-show="document.body.dataset.key === 'pages'">
+    <h3 class="card-title">صفحه‌های موجود در پروژهٔ سایت</h3>
+    <p class="card-subtitle">ویرایش محتوای آن‌ها پس از اتصال بک‌اند ممکن است.</p>
+    <div class="chip-row" style="margin-top:16px"><a class="chip" href="/info/" target="_blank" rel="noopener">درباره کانون</a><a class="chip" href="/contact/" target="_blank" rel="noopener">تماس با ما</a><a class="chip" href="/members/" target="_blank" rel="noopener">اعضا</a><a class="chip" href="/services/" target="_blank" rel="noopener">خدمات</a><a class="chip" href="/workgroup/" target="_blank" rel="noopener">کارگروه‌ها</a><a class="chip" href="/news/" target="_blank" rel="noopener">اخبار</a></div>
+  </section>
+
+  <dialog class="admin-dialog" x-ref="formDialog">
+    <form @submit.prevent="saveDialog()" novalidate>
+      <h2 x-text="editing ? 'ویرایش' : cfg.create?.label"></h2>
+      <div x-data="{ get formFields() { return cfg?.form || [] } }"><!-- FIELDS --></div>
+      <div class="data-card" style="margin-top:16px" x-show="cfg.preview && (values.title || values.body)"><h3 class="card-title" x-text="values.title"></h3><p style="white-space:pre-wrap" x-text="values.body"></p></div>
+      <p class="notice" :class="'is-' + result?.kind" role="status" x-show="result" x-text="result?.message"></p>
+      <div class="form-actions"><button type="submit" class="page-button" :disabled="saving">ذخیره</button><button type="button" class="page-button page-button-quiet" @click="$refs.formDialog.close()">بستن</button></div>
+    </form>
+  </dialog>
+</div>

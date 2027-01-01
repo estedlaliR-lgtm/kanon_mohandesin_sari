@@ -1,280 +1,71 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>عضویت و پنل کاربری | کانون مهندسین ساری</title>
+  <meta name="theme-color" content="#0b1737">
+  <meta name="description" content="ورود به سامانه جامع مدیریت کانون مهندسین ساری">
+  <title>ورود | کانون مهندسین ساری</title>
   <link rel="stylesheet" href="../output.css">
+  <style>
+    [x-cloak]{display:none!important}.login-bg{background:linear-gradient(145deg,#07132f 0%,#0d2550 55%,#102f5f 100%)}
+    .panel-shadow{box-shadow:0 38px 90px -35px rgba(2,9,28,.82),0 0 0 1px rgba(255,255,255,.08)}
+    .hero-slide{position:absolute;inset:0;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease,visibility .7s}.hero-slide.active{opacity:1;visibility:visible;transform:none}
+    .field:focus-within{border-color:#3f8bd9;box-shadow:0 0 0 4px rgba(63,139,217,.16);background:#fff}.field.invalid{border-color:#d45364;box-shadow:0 0 0 4px rgba(212,83,100,.12)}
+    .hero-background{opacity:0;transition:opacity .7s ease}.hero-background.active{opacity:.4}
+    .otp-cell:focus{border-color:#3f8bd9;box-shadow:0 0 0 4px rgba(63,139,217,.16);background:#fff}
+    @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}.hero-slide{transform:none}}
+  </style>
 </head>
-
-<body class="bg-[#e6f2ff] text-[#293b65]">
-
-  
-<!-- نوار بالایی سایت -->
-<header dir="rtl" class="mx-auto mt-0 flex h-[58px] w-full max-w-[1262px] flex-row items-center justify-between gap-2 rounded-t-none rounded-b-[15px] bg-white px-2 py-0 min-[640px]:px-4 min-[1120px]:px-8 min-[1262px]:px-[50px]">
-  <!-- سمت راست: ورود اعضا و ایمیل رسمی سایت -->
-  <nav aria-label="دسترسی کاربران" class="flex min-w-0 max-w-[48%] shrink items-center gap-[clamp(4px,0.8vw,12px)] text-[clamp(9px,0.95vw,12px)] leading-[180%] tracking-[0] text-[#293b65]">
-    <a href="/login/" aria-label="ورود اعضا" class="flex min-w-0 shrink items-center gap-1 whitespace-nowrap hover:text-orange-500 min-[420px]:gap-2">
-      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 shrink-0" aria-hidden="true">
-        <path d="M9.99998 10.8333C12.3009 10.8333 14.1662 8.96785 14.1662 6.66667C14.1662 4.36548 12.3009 2.5 9.99998 2.5C7.69903 2.5 5.83373 4.36548 5.83373 6.66667C5.83373 8.96785 7.69903 10.8333 9.99998 10.8333ZM9.99998 10.8333C11.7679 10.8333 13.4634 11.5357 14.7136 12.786C15.9637 14.0362 16.666 15.7319 16.666 17.5M9.99998 10.8333C8.23205 10.8333 6.53653 11.5357 5.28641 12.786C4.03629 14.0362 3.33398 15.7319 3.33398 17.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
-      </svg>
-      <span class="hidden whitespace-nowrap min-[420px]:inline">ورود اعضا</span>
-    </a>
-    <a href="mailto:info@kanoonsari.com" aria-label="ارسال ایمیل به info@kanoonsari.com" class="flex min-w-0 shrink items-center gap-1 text-[#293470] hover:text-orange-500 min-[420px]:gap-2">
-      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" class="h-[17px] w-[17px] shrink-0" aria-hidden="true">
-        <path d="M2.25 3.25h13.5c.55 0 1 .45 1 1v9.5c0 .55-.45 1-1 1H2.25c-.55 0-1-.45-1-1v-9.5c0-.55.45-1 1-1Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
-        <path d="m1.75 4 7.25 5.5L16.25 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-      </svg>
-      <span class="max-w-[clamp(52px,13vw,168px)] truncate whitespace-nowrap">info@kanoonsari.com</span>
-    </a>
-  </nav>
-
-  <!-- سمت چپ: تاریخ شمسی و ساعت زنده، در محل قبلی جست‌وجو -->
-  <div class="flex min-w-0 max-w-[50%] flex-row-reverse items-center gap-[clamp(4px,0.8vw,12px)]">
-    <div dir="rtl" aria-label="تاریخ شمسی و ساعت محلی" class="flex h-[30px] w-[clamp(100px,18vw,227px)] min-w-0 shrink items-center gap-1 rounded-[18px] bg-[#293b70] px-2 py-0 text-white min-[480px]:gap-[7px] min-[480px]:px-[10px]">
-      <svg width="16" height="16" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 shrink-0" aria-hidden="true">
-        <circle cx="10" cy="10" r="7.25" stroke="#8A9EB5" stroke-width="1.5" />
-        <path d="M10 5.75v4.5l3 1.75M7 1.75h6M10 1.75v1" stroke="#8A9EB5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-      </svg>
-      <div class="flex min-w-0 flex-1 items-center justify-between gap-1 text-[clamp(8px,0.85vw,11px)] leading-tight tracking-[0] min-[480px]:gap-[6px]">
-        <time data-shamsi-date class="min-w-0 truncate whitespace-nowrap" aria-label="تاریخ شمسی">—</time>
-        <time data-local-clock class="shrink-0 whitespace-nowrap tabular-nums" aria-label="ساعت محلی">—</time>
-      </div>
-    </div>
-    <nav aria-label="اطلاعات سایت" class="flex min-w-0 shrink-0 items-center text-[clamp(9px,0.95vw,12px)] leading-[180%] tracking-[0] text-[#293b65]">
-      <a href="/contact/" class="whitespace-nowrap hover:text-orange-500">☎ تماس با ما</a>
-    </nav>
-  </div>
-</header>
-
-
-  
-  
-<main>
-<!-- بنر اصلی سایت -->
-<section
-  aria-label="بنر اصلی کانون مهندسین ساری"
-  class="relative mx-auto mt-[15px] aspect-[1262/133] w-full max-w-[1262px] overflow-hidden rounded-tl-[25px] rounded-tr-[25px]"
->
-  <!-- پس‌زمینهٔ بنر -->
-  <img
-    src="../src/images/back%20heder.png"
-    alt=""
-    aria-hidden="true"
-    draggable="false"
-    class="pointer-events-none absolute inset-0 h-full w-full select-none object-fill"
-  >
-
-  <!-- تصویر رهبران و پرچم؛ موقعیت و اندازه بر اساس Figma دسکتاپ -->
-  <div class="absolute left-[69.33%] top-[-8.27%] h-[127.07%] w-[34.23%] overflow-hidden">
-    <div class="absolute left-[3.01%] top-[18.93%] flex h-[61.54%] w-[51.16%] items-center justify-center overflow-hidden rounded-[7px] p-[0.93%]">
-      <img
-        src="../src/images/rahbaran.png"
-        alt="تصویر رهبران"
-        draggable="false"
-        class="h-[107.69%] w-full rounded-[5px] object-fill"
-      >
-    </div>
-
-    <img
-      src="../src/images/parcham.png"
-      alt="پرچم ایران"
-      draggable="false"
-      class="absolute left-[57.41%] top-0 h-[82.84%] w-[42.59%] object-fill"
-    >
+<body x-data="loginPage" class="login-bg min-h-screen font-sans text-[#172b50] antialiased">
+  <div aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden opacity-80">
+    <div class="absolute -right-40 -top-40 h-[32rem] w-[32rem] rounded-full bg-[#2c79c9]/25 blur-3xl"></div>
+    <div class="absolute -bottom-52 -left-36 h-[28rem] w-[28rem] rounded-full bg-[#f78c32]/20 blur-3xl"></div>
+    <div class="absolute inset-0 opacity-[.12]" style="background-image:radial-gradient(#fff 1px,transparent 1px);background-size:28px 28px;mask-image:radial-gradient(ellipse at center,#000 10%,transparent 76%)"></div>
   </div>
 
-  <!-- نشان و عنوان کانون -->
-  <div class="absolute left-[33.76%] top-[9.02%] h-[108.27%] w-[32.88%] overflow-hidden">
-    <img
-      src="../src/images/logo_kanoon.png"
-      alt="نشان کانون مهندسین ساری"
-      draggable="false"
-      class="absolute left-[42.65%] top-[0.69%] h-[30.56%] w-[12.05%] object-fill"
-    >
-
-    <h1 class="absolute left-[12.05%] top-[30.56%] whitespace-nowrap text-[clamp(19px,1.9vw,24px)] font-bold leading-[1.5] text-white">
-      کانون مهندسین شهرستان ساری
-    </h1>
-
-    <p class="absolute left-[23.49%] top-[57.64%] whitespace-nowrap text-[clamp(9px,0.95vw,12px)] font-normal leading-[1.5] text-[#8a9eb5]">
-      سازمان نظام مهندسی ساختمان استان مازندران
-    </p>
-  </div>
-
-  <!-- شعار سال -->
-  <div class="absolute left-[2.06%] top-[12.03%] h-[88.72%] w-[23.85%] overflow-hidden rounded-lg">
-    <img
-      src="../src/images/shoar%20sal.png"
-      alt="شعار سال"
-      draggable="false"
-      class="absolute left-[2.94%] top-[6.78%] h-[76.27%] w-[103.05%] object-fill"
-    >
-  </div>
-</section>
-
-  <!-- ناوبری اصلی مطابق فریم دسکتاپ Figma -->
-  <nav
-    aria-label="ناوبری اصلی"
-    dir="rtl"
-    class="relative z-10 mx-auto -mt-[2px] flex h-[60px] w-full max-w-[1260px] items-stretch justify-between rounded-b-[25px] bg-white px-[clamp(12px,calc(28.81356vw_-_283.05085px),80px)] text-[clamp(12px,1.11112vw,14px)] font-bold text-[#293470]"
-  >
-    <a href="/home/" class="relative flex h-full shrink-0 items-center whitespace-nowrap px-[clamp(6px,0.79365vw,10px)] text-[#3871ae] hover:text-orange-500" aria-current="page">
-      صفحه اصلی
-      <span aria-hidden="true" class="absolute bottom-0 left-0 h-[3px] w-[clamp(76px,7.0635vw,89px)] bg-[#ff7400]"></span>
-    </a>
-
-    <a href="/news/" class="flex h-full shrink-0 items-center gap-[clamp(4px,0.79365vw,10px)] whitespace-nowrap px-[clamp(6px,0.79365vw,10px)] hover:text-orange-500">
-      <span>اخبار و اطلاعیه‌ها</span>
-      
-    </a>
-
-    <a href="/services/" class="flex h-full shrink-0 items-center gap-[clamp(4px,0.79365vw,10px)] whitespace-nowrap px-[clamp(6px,0.79365vw,10px)] hover:text-orange-500">
-      <span>خدمات</span>
-      <svg aria-hidden="true" viewBox="0 0 8 6" class="h-3 w-3 shrink-0" fill="none">
-        <path d="m1 1 3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-      </svg>
-    </a>
-
-    <a href="/app/" class="flex h-[60px] w-[clamp(112px,11.667vw,147px)] shrink-0 items-center justify-center whitespace-nowrap rounded-[5px] bg-[#f78c32] px-2.5 text-[#293470]">
-      نصب اپلیکیشن
-    </a>
-
-    <a href="/members/" class="flex h-full shrink-0 items-center gap-[clamp(4px,0.79365vw,10px)] whitespace-nowrap px-[clamp(6px,0.79365vw,10px)] hover:text-orange-500">
-      <span>اعضای کانون</span>
-      
-    </a>
-
-    <a href="/workgroup/" class="flex h-full shrink-0 items-center gap-[clamp(4px,0.79365vw,10px)] whitespace-nowrap px-[clamp(6px,0.79365vw,10px)] hover:text-orange-500">
-      <span>کارگروه‌ها</span>
-      <svg aria-hidden="true" viewBox="0 0 8 6" class="h-3 w-3 shrink-0" fill="none">
-        <path d="m1 1 3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-      </svg>
-    </a>
-
-    <a href="/contact/" class="flex h-full shrink-0 items-center gap-[clamp(4px,0.79365vw,10px)] whitespace-nowrap px-[clamp(6px,0.79365vw,10px)] hover:text-orange-500">
-      <span>درباره کانون</span>
-      <svg aria-hidden="true" viewBox="0 0 8 6" class="h-3 w-3 shrink-0" fill="none">
-        <path d="m1 1 3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-      </svg>
-    </a>
-  </nav>
-
-
-  <section aria-labelledby="login-title" dir="rtl" class="mx-auto mt-[22px] flex min-h-[520px] w-full max-w-[1266px] items-center justify-center px-4 py-10 sm:px-6">
-    <div x-data="{ passwordVisible: false, status: '', formVisible: false }" x-init="$nextTick(() => setTimeout(() => formVisible = true, 0))" x-bind:style="formVisible ? 'transform: scale(1)' : 'transform: scale(0)'" class="w-full max-w-[460px] rounded-[25px] border border-[#e5edf4] bg-white px-5 py-7 shadow-[0_12px_36px_rgba(41,52,112,0.08)] transition-transform delay-1000 duration-500 ease-in-out motion-reduce:transition-none sm:px-8 sm:py-8">
-      <div class="text-right">
-        <h1 id="login-title" class="text-[22px] font-bold leading-[1.6] text-[#293470]">ورود به حساب کاربری</h1>
-        <div aria-hidden="true" class="mt-2 h-[3px] w-[42px] bg-[#f78c32]"></div>
-        <p class="mt-3 text-[13px] leading-6 text-[#8a9eb5]">برای ورود، اطلاعات حساب کاربری خود را وارد کنید.</p>
-      </div>
-
-      <form class="mt-7 space-y-5" autocomplete="on" x-on:submit.prevent="status = 'این فرم در نسخه فعلی به سامانه ورود متصل نیست.'">
-        <div>
-          <label for="login-identifier" class="mb-2 block text-[13px] font-medium text-[#293470]">ایمیل، شماره تلفن یا شماره عضویت</label>
-          <input id="login-identifier" name="identifier" type="text" autocomplete="username" inputmode="text" dir="auto" required placeholder="اطلاعات حساب کاربری" class="h-12 w-full rounded-xl border border-[#dce5ee] bg-[#fbfdff] px-4 text-[14px] text-[#293470] outline-none transition-colors placeholder:text-[#9aa9ba] focus:border-[#f78c32] focus:ring-2 focus:ring-[#f78c32]/20">
-        </div>
-
-        <div>
-          <label for="login-password" class="mb-2 block text-[13px] font-medium text-[#293470]">رمز عبور</label>
-          <div class="relative">
-            <input id="login-password" name="password" x-bind:type="passwordVisible ? 'text' : 'password'" autocomplete="current-password" dir="ltr" required placeholder="رمز عبور خود را وارد کنید" class="h-12 w-full rounded-xl border border-[#dce5ee] bg-[#fbfdff] py-3 pl-12 pr-4 text-left text-[14px] text-[#293470] outline-none transition-colors placeholder:text-right placeholder:text-[#9aa9ba] focus:border-[#f78c32] focus:ring-2 focus:ring-[#f78c32]/20">
-            <button type="button" x-on:click="passwordVisible = !passwordVisible" x-bind:aria-label="passwordVisible ? 'مخفی کردن رمز عبور' : 'نمایش رمز عبور'" x-bind:aria-pressed="passwordVisible.toString()" class="absolute left-3 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg text-[#8a9eb5] hover:text-[#293470] focus:outline-none focus:ring-2 focus:ring-[#f78c32]/30">
-              <svg aria-hidden="true" viewBox="0 0 24 24" class="h-5 w-5" fill="none">
-                <path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
-                <circle cx="12" cy="12" r="2.7" stroke="currentColor" stroke-width="1.7" />
-              </svg>
-              <span class="sr-only" x-text="passwordVisible ? 'مخفی کردن رمز عبور' : 'نمایش رمز عبور'"></span>
-            </button>
+  <main class="relative z-10 mx-auto flex min-h-screen w-full max-w-[1320px] items-center justify-center p-0 sm:p-6 lg:p-10">
+    <div class="panel-shadow grid min-h-[min(820px,calc(100vh-48px))] w-full overflow-hidden bg-white sm:rounded-[30px] lg:grid-cols-[minmax(0,1fr)_minmax(390px,500px)]">
+      <section class="relative order-1 isolate flex min-h-[280px] flex-col overflow-hidden bg-[#0b1d40] px-6 py-7 text-white sm:min-h-[350px] sm:px-10 sm:py-10 lg:order-2 lg:min-h-0 lg:px-12 lg:py-12" aria-label="معرفی کانون مهندسین ساری">
+        <template x-for="(slide, index) in slides" :key="slide.src">
+          <img :src="slide.src" alt="" aria-hidden="true" :class="{active: activeSlide === index}" class="hero-background absolute inset-0 -z-20 h-full w-full object-cover opacity-40">
+        </template>
+        <noscript><img src="../src/slidshow/meeting-36.webp" alt="" aria-hidden="true" class="absolute inset-0 -z-20 h-full w-full object-cover opacity-40"></noscript>
+        <div class="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_20%_15%,rgba(53,139,220,.5),transparent_48%),linear-gradient(160deg,rgba(11,29,64,.48),rgba(5,15,36,.98))]"></div>
+        <div class="relative flex h-full flex-1 flex-col">
+          <div class="flex items-center justify-between gap-4">
+            <span class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold text-[#eaf3ff] backdrop-blur-md"><i class="h-2 w-2 rounded-full bg-[#f78c32] shadow-[0_0_0_4px_rgba(247,140,50,.25)]"></i>سامانه جامع کانون</span>
           </div>
-        </div>
-
-        <div class="flex flex-wrap items-center justify-between gap-3 text-[12px]">
-          <label for="remember-me" class="flex cursor-pointer items-center gap-2 text-[#526a86]">
-            <input id="remember-me" name="remember" type="checkbox" class="h-4 w-4 rounded border-[#b9c7d5] accent-[#f78c32]">
-            مرا به خاطر بسپار
-          </label>
-          <button type="button" class="text-[#3871ae] hover:text-orange-500" x-on:click="status = 'بازیابی رمز عبور هنوز به سامانهٔ مربوطه متصل نشده است.'">رمز عبور را فراموش کرده‌اید؟</button>
-        </div>
-
-        <button type="submit" class="flex h-12 w-full items-center justify-center rounded-xl bg-[#f78c32] px-4 text-[15px] font-bold text-[#293470] transition-colors hover:bg-[#f58222] focus:outline-none focus:ring-2 focus:ring-[#f78c32]/40 focus:ring-offset-2">ورود</button>
-
-        <p role="status" aria-live="polite" class="min-h-5 text-center text-[12px] leading-5 text-[#526a86]" x-text="status"></p>
-      </form>
-
-      <div class="mt-5 border-t border-[#e5edf4] pt-5 text-center text-[13px] text-[#526a86]">
-        <span>حساب کاربری ندارید؟</span>
-        <button type="button" class="font-bold text-[#3871ae] hover:text-orange-500" x-on:click="status = 'ثبت‌نام هنوز به سامانهٔ مربوطه متصل نشده است.'">ثبت‌نام کنید</button>
-      </div>
-    </div>
-  </section>
-</main>
-
-  <!-- فوتر سازمان: اطلاعات تماس، لینک‌ها، نقشه و دانلود اپلیکیشن -->
-  <footer aria-label="اطلاعات پایانی کانون مهندسین ساری" class="relative mx-auto mt-[44px] h-[227px] w-full max-w-[1266px] overflow-hidden rounded-tl-[25px] rounded-tr-[25px] bg-white">
-    <div dir="ltr" class="ml-[7.27%] grid w-[89%] grid-cols-[163fr_291fr_209fr_163fr_237fr] gap-[1.4%] pt-[13px]">
-      <section dir="ltr" class="flex flex-col items-end gap-2 pt-[10px] text-right">
-        <h2 id="app-download-title" class="w-full text-[15px] font-bold text-[#293470]">دانلود اپلیکیشن</h2>
-        <span class="flex h-[23px] w-[59px] items-center justify-center rounded-[50px] bg-[#9daabb] text-[10px] text-white">نسخه اندروید</span>
-        <span class="flex h-[21px] w-[55px] items-center justify-center rounded-[50px] bg-[#91a9c3] text-[10px] text-white">نسخه ios</span>
-      </section>
-
-      <img src="../src/images/footer-map.webp" alt="نقشهٔ نشانی کانون مهندسین ساری در ساری" class="h-auto w-full self-start rounded-[18px] object-cover">
-
-      <section dir="rtl" class="pt-2 text-right">
-        <h2 id="contact-title" class="text-[15px] font-bold text-[#293470]">ارتباط با ما</h2>
-        <ul class="mt-3 flex flex-col gap-2 text-[11px] text-[#344f73]">
-          <li class="flex h-5 items-center gap-3">
-            <img src="../src/icons/footer-location.svg" alt="" class="h-[15px] w-[15px] shrink-0">
-            <span class="min-w-0 flex-1 whitespace-nowrap">ساری، خیابان فرهنگ، کوچه فرهنگ 24</span>
-          </li>
-          <li class="flex h-5 items-center gap-3">
-            <img src="../src/icons/footer-phone.svg" alt="" class="h-[15px] w-[15px] shrink-0">
-            <a href="tel:01133324567" dir="ltr" class="flex-1">۰۱۱-۳۳۳۲۴۵۶۷</a>
-          </li>
-          <li class="flex h-5 items-center gap-3">
-            <img src="../src/icons/footer-email.svg" alt="" class="h-[15px] w-[15px] shrink-0">
-            <a href="mailto:info@kanoonsari.com" dir="ltr" class="flex-1">info@kanoonsari.com</a>
-          </li>
-        </ul>
-        <div aria-label="شبکه‌های اجتماعی کانون" dir="ltr" class="mt-[18px] flex items-center justify-end gap-5">
-          <span role="img" aria-label="Telegram"><img src="../src/icons/footer-telegram.svg" alt="" class="h-[19px] w-[19px]"></span>
-          <span role="img" aria-label="Instagram"><img src="../src/icons/footer-instagram.svg" alt="" class="h-[19px] w-[19px]"></span>
-          <span role="img" aria-label="ویدئوهای کانون"><img src="../src/icons/footer-video.svg" alt="" class="h-[19px] w-[19px]"></span>
+          <div class="mt-8 max-w-[560px] lg:mt-16">
+            <h1 class="text-2xl font-extrabold leading-[1.8] sm:text-4xl">سامانه مدیریت<br><span class="text-[#ffae64]">کانون مهندسین ساری</span></h1>
+          </div>
+          <div class="relative mt-8 flex min-h-[135px] flex-1 lg:mt-16">
+            <template x-for="(slide, index) in slides" :key="slide.title"><article class="hero-slide flex flex-col justify-end" :class="{active: activeSlide === index}"><p class="mb-2 text-xs font-bold text-[#ffbf83]" x-text="slide.kicker"></p><h2 class="max-w-[590px] text-lg font-extrabold leading-[1.9] sm:text-2xl" x-text="slide.title"></h2><p class="mt-2 max-w-[520px] text-sm leading-8 text-white/70" x-text="slide.text"></p></article></template>
+          </div>
+          <div class="mt-7 flex items-center gap-2" role="tablist" aria-label="اسلایدهای معرفی"><template x-for="(slide,index) in slides" :key="index"><button type="button" @click="activeSlide=index" :aria-label="`اسلاید ${index+1}`" class="h-1.5 rounded-full bg-white/30 transition-all" :class="activeSlide===index ? 'w-10 bg-[#f78c32]' : 'w-5'"></button></template></div>
         </div>
       </section>
 
-      <section dir="ltr" class="flex flex-col items-end gap-2 pt-[10px] text-right">
-        <h2 class="w-full text-[15px] font-bold text-[#293470]">لینک‌های مفید</h2>
-        <a href="https://lmsiriceo.ir/" class="flex items-center gap-2.5 text-[11px] text-[#344f73]">
-          سامانه ملی نظام مهندسی
-          <svg aria-hidden="true" viewBox="0 0 10 10" class="h-2.5 w-2.5 shrink-0" fill="none"><path d="m6.5 1.5-3.5 3.5 3.5 3.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
-        </a>
-        <a href="/services/" class="flex items-center gap-2.5 text-[11px] text-[#344f73]">
-          خدمات
-          <svg aria-hidden="true" viewBox="0 0 10 10" class="h-2.5 w-2.5 shrink-0" fill="none"><path d="m6.5 1.5-3.5 3.5 3.5 3.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
-        </a>
-        <a href="/news/" class="flex items-center gap-2.5 text-[11px] text-[#344f73]">
-          آرشیو خبری
-          <svg aria-hidden="true" viewBox="0 0 10 10" class="h-2.5 w-2.5 shrink-0" fill="none"><path d="m6.5 1.5-3.5 3.5 3.5 3.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
-        </a>
-        <a href="/contact/" class="flex items-center gap-2.5 text-[11px] text-[#344f73]">
-          تماس با ما
-          <svg aria-hidden="true" viewBox="0 0 10 10" class="h-2.5 w-2.5 shrink-0" fill="none"><path d="m6.5 1.5-3.5 3.5 3.5 3.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
-        </a>
+      <section class="order-2 flex min-w-0 flex-col bg-white px-6 py-8 sm:px-12 sm:py-12 lg:order-1 lg:px-14 lg:py-14" aria-labelledby="login-title">
+        <header class="flex items-center gap-3"><img src="/pwa-icons/icon-512.png" alt="نشان اصلی کانون مهندسین ساری" class="h-16 w-16 object-contain sm:h-20 sm:w-20"><div><p class="text-xs font-bold text-[#8a9eb5]">کانون مهندسین شهرستان ساری</p><p class="mt-1 text-sm font-extrabold text-[#293470]">درگاه ورود کاربران</p></div></header>
+        <div class="mt-10"><h2 id="login-title" class="mt-4 text-2xl font-extrabold leading-[1.8] text-[#172b50] sm:text-3xl" x-text="step === 'otp' ? 'کد تأیید را وارد کنید' : 'به حساب کاربری خود وارد شوید'"></h2><p class="mt-2 text-sm leading-8 text-[#7185a3]" x-show="step !== 'otp'">برای دسترسی به خدمات و پنل اختصاصی کانون، اطلاعات خود را وارد کنید.</p><p class="mt-2 text-sm leading-8 text-[#7185a3]" x-show="step === 'otp'" x-cloak>رابط کاربری کد شش‌رقمی برای شماره <bdi dir="ltr" class="font-extrabold text-[#293470]" x-text="internationalPhone"></bdi> نمایش داده می‌شود. ارسال واقعی پیامک پس از اتصال بک‌اند انجام خواهد شد.</p></div>
+
+        <div class="mt-7 grid grid-cols-2 rounded-xl bg-[#f4f7fb] p-1 text-sm font-bold"><button type="button" @click="setMode('password')" class="rounded-lg px-3 py-3 transition" :class="mode==='password' && step==='login' ? 'bg-white text-[#2870b8] shadow-sm' : 'text-[#7185a3]'">رمز عبور</button><button type="button" @click="setMode('otp')" class="rounded-lg px-3 py-3 transition" :class="mode==='otp' && step==='login' ? 'bg-white text-[#2870b8] shadow-sm' : 'text-[#7185a3]'">کد یک‌بارمصرف</button></div>
+
+        <form x-show="step === 'login'" @submit.prevent="mode === 'password' ? submitPassword() : requestOtp()" class="mt-7 space-y-5" novalidate>
+          <div><label for="phone" class="mb-2 block text-sm font-bold text-[#405777]">شماره موبایل</label><div class="field flex h-14 items-center gap-3 rounded-xl border-[1.5px] border-[#dce7f2] bg-[#f8fbfe] px-4 transition"><svg class="h-5 w-5 shrink-0 text-[#2870b8]" viewBox="0 0 24 24" fill="none"><path d="M7 3.8h10A2.2 2.2 0 0 1 19.2 6v12A2.2 2.2 0 0 1 17 20.2H7A2.2 2.2 0 0 1 4.8 18V6A2.2 2.2 0 0 1 7 3.8Z" stroke="currentColor" stroke-width="1.7"/><path d="M9 7h6M10 17h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><input id="phone" x-ref="phone" :value="phone" @input="phoneInput" @paste="phonePaste" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" pattern="9[0-9]{9}" aria-label="شماره موبایل ۱۰ رقمی بدون صفر ابتدایی؛ پیش‌شماره ۹۸" dir="ltr" placeholder="۹۱۱۱۲۳۴۵۶۷" class="h-full min-w-0 flex-1 bg-transparent text-left text-base font-bold tracking-wider text-[#172b50] outline-none placeholder:text-sm placeholder:font-medium placeholder:text-[#a6b6c9]"><span dir="ltr" class="border-r border-[#dce7f2] pr-3 text-sm font-extrabold text-[#7185a3]">+98</span></div></div>
+          <div x-show="mode === 'password'" x-cloak><div class="mb-2 flex items-center justify-between"><label for="password" class="block text-sm font-bold text-[#405777]">رمز عبور</label><button type="button" @click="notice='بازیابی رمز عبور پس از اتصال سرویس احراز هویت فعال می‌شود.'" class="text-xs font-bold text-[#2870b8] hover:text-[#f07822]">فراموشی رمز عبور</button></div><div class="field flex h-14 items-center gap-3 rounded-xl border-[1.5px] border-[#dce7f2] bg-[#f8fbfe] px-4 transition"><input id="password" x-ref="password" x-model="password" :type="passwordVisible ? 'text' : 'password'" autocomplete="current-password" dir="ltr" placeholder="رمز عبور خود را وارد کنید" class="h-full min-w-0 flex-1 bg-transparent text-left text-base font-bold text-[#172b50] outline-none placeholder:text-right placeholder:text-sm placeholder:font-medium placeholder:text-[#a6b6c9]"><button type="button" @click="passwordVisible=!passwordVisible" :aria-label="passwordVisible ? 'مخفی کردن رمز عبور' : 'نمایش رمز عبور'" class="text-[#7185a3] hover:text-[#2870b8]"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2.7" stroke="currentColor" stroke-width="1.7"/></svg></button></div></div>
+          <label x-show="mode === 'password'" x-cloak class="flex cursor-pointer items-center gap-2 text-xs font-medium text-[#7185a3]"><input type="checkbox" x-model="remember" class="h-4 w-4 accent-[#f78c32]"> مرا به خاطر بسپار</label>
+          <p x-show="error" x-text="error" role="alert" class="text-sm font-bold text-[#d45364]"></p><p x-show="notice" x-text="notice" role="status" class="rounded-xl bg-[#f2f8ff] px-4 py-3 text-xs font-bold leading-6 text-[#2870b8]"></p>
+          <button type="submit" class="flex h-14 w-full items-center justify-center gap-2 rounded-xl bg-[linear-gradient(180deg,#3185d4,#1762a6)] text-base font-extrabold text-white shadow-[0_14px_25px_-14px_rgba(23,98,166,.95)] transition hover:-translate-y-px hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-[#f78c32]/50" x-text="mode === 'password' ? 'ورود به سامانه' : 'دریافت کد تأیید'"></button>
+        </form>
+
+        <form x-show="step === 'otp'" x-cloak @submit.prevent="verifyOtp" class="mt-7" novalidate><div class="flex justify-center gap-2 sm:gap-3" dir="ltr" @paste="otpPaste"><template x-for="(digit,index) in otp" :key="index"><input :id="`otp-${index}`" type="tel" inputmode="numeric" maxlength="1" :value="digit" @input="otpInput(index,$event)" @keydown="otpKey(index,$event)" class="otp-cell h-14 w-11 rounded-xl border-[1.5px] border-[#dce7f2] bg-[#f8fbfe] text-center text-xl font-extrabold text-[#172b50] outline-none transition sm:h-16 sm:w-14"></template></div><p x-show="error" x-text="error" role="alert" class="mt-3 text-center text-sm font-bold text-[#d45364]"></p><p x-show="notice" x-text="notice" role="status" class="mt-4 rounded-xl bg-[#f2f8ff] px-4 py-3 text-center text-xs font-bold leading-6 text-[#2870b8]"></p><button type="submit" class="mt-6 flex h-14 w-full items-center justify-center rounded-xl bg-[linear-gradient(180deg,#3185d4,#1762a6)] text-base font-extrabold text-white shadow-[0_14px_25px_-14px_rgba(23,98,166,.95)]">تأیید کد و ورود</button><div class="mt-5 flex items-center justify-between text-xs font-bold"><button type="button" @click="editPhone" class="text-[#2870b8] hover:text-[#f07822]">ویرایش شماره</button><button type="button" @click="notice='ارسال مجدد پس از اتصال سرویس پیامک فعال می‌شود.'" class="text-[#7185a3] hover:text-[#2870b8]">ارسال مجدد کد</button></div></form>
+
+        <div class="mt-auto border-t border-[#edf1f6] pt-6 text-center text-sm text-[#7185a3]"><span>کاربر جدید هستید؟</span><button type="button" @click="notice='ثبت‌نام کاربران پس از اتصال سامانه فعال می‌شود.'" class="mr-1 font-extrabold text-[#2870b8] hover:text-[#f07822]">ثبت‌نام کنید</button><p class="mt-5 text-xs leading-6 text-[#9aa9ba]">کانون مهندسین شهرستان ساری<br>سامانه‌ای برای خدمات بهتر به اعضا</p></div>
       </section>
-
-      <img src="../src/images/footer-logo.svg" alt="نشان کانون مهندسین ساری" class="mt-7 h-auto w-full self-start">
     </div>
-
-    <div class="absolute bottom-0 left-[3.79%] flex h-6 w-[92.33%] items-center justify-center rounded-t-[25px] bg-[#6f86b8] text-center text-[11px] text-[#293470]">
-      <a href="https://www.irancompile.com/" target="_blank" rel="noopener noreferrer" class="text-inherit">طراحی و توسعه یافته شده توسط شرکت مهندسی صدرا رایانه طبرستان</a>
-    </div>
-  </footer>
-
-
-
+  </main>
   <script type="module" src="../src/main.js"></script>
 </body>
 </html>

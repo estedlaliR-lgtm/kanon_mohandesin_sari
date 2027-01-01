@@ -1,0 +1,30 @@
+<div class="application-page" x-data="calendarPage">
+  <section class="application-page-intro">
+    <h2 class="application-page-title" x-text="document.body.dataset.title"></h2>
+    <p class="application-page-summary" x-text="document.body.dataset.summary"></p>
+  </section>
+  <p class="notice" :class="'is-' + flash?.kind" role="status" x-show="flash" x-text="flash?.message" x-cloak></p>
+  <!-- STATE -->
+  <div class="calendar-layout" x-show="state === 'ready'" x-cloak>
+    <section class="data-card">
+      <div class="dashboard-calendar-nav"><button type="button" @click="move(-1)" aria-label="ماه قبل">{icon:right}</button><span class="dashboard-calendar-month" x-text="monthTitle" aria-live="polite"></span><button type="button" @click="move(1)" aria-label="ماه بعد">{icon:left}</button></div>
+      <div class="dashboard-calendar-grid" aria-hidden="true"><span class="dashboard-calendar-weekday">ش</span><span class="dashboard-calendar-weekday">ی</span><span class="dashboard-calendar-weekday">د</span><span class="dashboard-calendar-weekday">س</span><span class="dashboard-calendar-weekday">چ</span><span class="dashboard-calendar-weekday">پ</span><span class="dashboard-calendar-weekday">ج</span></div>
+      <div class="dashboard-calendar-grid">
+        <template x-for="c in cells" :key="c.key"><span class="dashboard-calendar-cell">
+          <span class="dashboard-calendar-empty" x-show="c.empty"></span>
+          <button class="dashboard-calendar-day" type="button" x-show="!c.empty" @click="selected = c.key" :class="{ 'is-today': c.isToday, 'is-selected': selected === c.key }" :aria-pressed="selected === c.key" :aria-label="c.label + (c.types?.length ? '، ' + c.types.map((t) => types[t]).join('، ') : '')"><span x-text="c.day"></span><span class="calendar-dots"><template x-for="t in c.types || []" :key="t"><i class="dot" :class="'dot-' + t"></i></template></span></button>
+        </span></template>
+      </div>
+      <div class="legend"><template x-for="(l, k) in types" :key="k"><span><i class="dot" :class="'dot-' + k"></i><span x-text="l"></span></span></template></div>
+      <div class="form-actions"><button type="button" class="chip" @click="goToday()">امروز</button></div>
+    </section>
+    <section class="data-card">
+      <h3 class="card-title" x-text="selectedTitle"></h3>
+      <ul class="member-list"><template x-for="x in on(selected)" :key="x.id"><li><span class="dot" :class="'dot-' + x.type"></span><span class="grow"><b x-text="x.title"></b><small x-text="[types[x.type], digits(x.time || ''), x.location].filter(Boolean).join(' · ')"></small></span><a class="panel-link" x-show="panelHref(x.href)" :href="panelHref(x.href)">جزئیات</a></li></template></ul>
+      <p class="muted" x-show="!on(selected).length">برای این روز موردی ثبت نشده است.</p>
+      <h4>موارد این ماه</h4>
+      <ul class="member-list"><template x-for="x in monthItems" :key="x.id"><li><span class="dot" :class="'dot-' + x.type"></span><span class="grow"><b x-text="x.title"></b><small x-text="date(x.date)"></small></span><button type="button" class="chip is-small" @click="selected = x.date">انتخاب</button></li></template></ul>
+      <p class="muted" x-show="!monthItems.length">این ماه برنامه‌ای ندارید.</p>
+    </section>
+  </div>
+</div>

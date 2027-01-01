@@ -1,0 +1,50 @@
+<script>try{if(localStorage.getItem('kanoon-member-theme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
+<div class="app-shell member-shell" x-data="shell" @keydown.window.escape="closeOnMobile(); accountOpen = false">
+  <div class="mobile-backdrop" x-cloak x-show="isOpen && isMobile" x-transition.opacity.duration.180ms @click="closeSidebar()" aria-hidden="true"></div>
+  <div class="header-shield" aria-hidden="true"></div>
+
+  <header class="dashboard-header" :class="{ 'header-sidebar-collapsed': isCollapsed && isOpen, 'header-sidebar-closed': !isOpen }">
+    <h1 class="header-page-title" x-text="pageTitle"></h1>
+    <div class="header-actions" role="group" aria-label="ابزارهای هدر">
+      <div class="account-wrap" @click.outside="accountOpen = false">
+        <button type="button" class="header-profile-display" @click="accountOpen = !accountOpen" :aria-expanded="accountOpen" aria-label="منوی حساب کاربری">
+          <span class="header-avatar" aria-hidden="true"><img x-show="me?.avatar_url" :src="safeImg(me?.avatar_url)" alt="" x-cloak><span x-show="!me?.avatar_url" x-text="name.charAt(0)">ع</span></span>
+          <span class="header-profile-name" x-text="name">عضو کانون</span>
+        </button>
+        <div class="account-menu" x-show="accountOpen" x-cloak>
+          <a href="/member/profile/">پروفایل من</a>
+          <a href="/member/membership/">کارت عضویت</a>
+          <a href="/member/settings/">تنظیمات حساب</a>
+          <button type="button" @click="logout()">خروج از حساب</button>
+        </div>
+      </div>
+      <a class="header-icon-button member-bell" href="/member/notifications/" :aria-label="'اعلان‌ها' + (unreadNotes ? '، ' + fa(unreadNotes) + ' خوانده‌نشده' : '')" title="اعلان‌ها">{icon:bell}<span class="nav-badge" x-show="unreadNotes" x-text="fa(unreadNotes)" x-cloak></span></a>
+      <button class="header-icon-button" type="button" @click="toggleTheme()" :aria-label="isDark ? 'فعال‌کردن حالت روشن' : 'فعال‌کردن حالت تاریک'" :title="isDark ? 'حالت روشن' : 'حالت تاریک'">
+        <svg x-show="!isDark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.2 15.2A8.3 8.3 0 0 1 8.8 3.8 8.6 8.6 0 1 0 20.2 15.2Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg x-show="isDark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="3.8" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2.5 12h2m15 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <button class="header-menu-toggle" type="button" @click="toggleSidebar()" :aria-expanded="isOpen" aria-controls="sidebar-navigation-panel" aria-label="باز و بسته‌کردن منوی اصلی">{icon:more}</button>
+  </header>
+
+  <aside id="sidebar-navigation-panel" class="sidebar" x-cloak :class="{ 'sidebar-is-collapsed': isCollapsed }" :data-open="isOpen ? 'true' : 'false'" :inert="!isOpen" aria-label="منوی کناری پنل اعضا">
+    <header class="sidebar-header flex items-center justify-between gap-3">
+      <a class="brand flex min-w-0 items-center gap-3" href="/member/dashboard/" aria-label="پنل اعضای کانون مهندسین ساری">
+        <span class="brand-mark flex shrink-0 items-center justify-center" aria-hidden="true"><img src="/pwa-icons/icon-192.png" alt=""></span>
+        <span class="brand-copy min-w-0"><span class="brand-title block">کانون مهندسین ساری</span><span class="brand-subtitle block">پنل اعضا</span></span>
+      </a>
+      <button class="icon-button collapse-button inline-flex shrink-0 items-center justify-center" type="button" @click="isMobile ? closeSidebar() : toggleCollapsed()" :aria-label="isMobile ? 'بستن منوی کناری' : (isCollapsed ? 'باز کردن منو' : 'جمع کردن منو')">{icon:right}</button>
+    </header>
+    <div class="sidebar-divider" aria-hidden="true"></div>
+    <nav class="sidebar-navigation" aria-label="منوی پنل"><!-- NAV --></nav>
+    <footer class="sidebar-footer">
+      <div class="nav-divider" aria-hidden="true"></div>
+      <ul class="nav-list" role="list">
+        <li><a class="nav-link" href="/" title="مشاهده وب‌سایت">{icon:globe:nav-icon}<span class="nav-label">مشاهده وب‌سایت</span></a></li>
+        <li><a class="nav-link logout-link" href="/login/" @click.prevent="logout()" title="خروج از حساب">{icon:logout:nav-icon}<span class="nav-label">خروج از حساب</span></a></li>
+      </ul>
+    </footer>
+  </aside>
+
+  <main class="future-content" :class="{ 'content-sidebar-collapsed': isCollapsed && isOpen, 'content-sidebar-closed': !isOpen }" aria-label="محتوای پنل">
+    <p class="demo-flag member-demo" x-show="$store.app.demo" x-cloak>داده آزمایشی — اطلاعات واقعی هیچ عضوی نیست؛ تغییرات فقط در همین برگهٔ مرورگر می‌ماند و به سرور ارسال نمی‌شود.</p>

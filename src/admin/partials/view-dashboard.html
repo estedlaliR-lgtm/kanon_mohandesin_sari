@@ -1,0 +1,123 @@
+<div class="dashboard-page" x-data="dashboard">
+  <div class="dashboard-layout">
+    <p class="demo-flag" x-show="$store.app.demo" x-cloak>داده آزمایشی — این مقادیر واقعی نیستند</p>
+    <p class="security-note" x-show="!$store.app.connected" x-cloak>آماده اتصال: بک‌اند و احراز هویت متصل نیستند. تا زمان اعمال کنترل دسترسی در سرور، مسیر ‎/admin/‎ محافظت‌شده نیست.</p>
+    <section class="dashboard-banner" aria-label="پیام خوشامدگویی و تاریخ امروز">
+      <div class="dashboard-banner-sheen" aria-hidden="true"></div>
+      <svg class="dashboard-banner-scene" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true">
+                <path fill="#3A506B" opacity=".42" d="M0 150L90 108L150 128L260 62L340 118L430 88L520 132L640 70L720 112L800 84L910 138L1020 76L1110 122L1200 96V220H0Z"/>
+                <path fill="#1C3541" opacity=".85" d="M0 178L120 138L220 166L330 124L450 172L560 142L680 180L790 134L900 170L1030 128L1200 176V220H0Z"/>
+                <path fill="#0B132B" opacity=".9" d="M0 204C150 176 260 208 420 192S720 172 880 198S1100 184 1200 200V220H0Z"/>
+              </svg>
+      <div class="dashboard-banner-copy">
+        <p class="dashboard-banner-chip"><span class="dashboard-banner-live" aria-hidden="true"></span><time :datetime="todayISO" x-text="todayLabel"></time> · <span x-text="'ساعت تهران ' + clock"></span></p>
+        <h2 class="dashboard-banner-title"><span x-text="greet"></span>، <span x-text="$store.app.me?.name || 'مدیر سامانه'"></span><br><em>به پنل مدیریت کانون مهندسین ساری <span class="dashboard-nowrap">خوش آمدید</span></em></h2>
+        <p class="dashboard-banner-message">نمایی فشرده از اعضا، درخواست‌ها، محتوا، رویدادها و پیام‌ها؛ همه‌چیز در یک نگاه.</p>
+        <div class="dashboard-banner-actions">
+          <a class="dashboard-banner-button is-primary" href="/admin/members/requests/">بررسی درخواست‌ها</a>
+          <a class="dashboard-banner-button" href="/" target="_blank" rel="noopener">مشاهده وب‌سایت</a>
+        </div>
+      </div>
+      <div class="dashboard-banner-map">
+                <svg viewBox="0 0 580 290" role="img" aria-label="نمای نمادین مازندران و ساری">
+                  <g fill="none" stroke="#5BC0DE" stroke-width="1.5" opacity=".34"><path d="M20 38q20-10 40 0t40 0t40 0t40 0"/><path d="M210 22q20-10 40 0t40 0t40 0"/><path d="M370 46q20-10 40 0t40 0t40 0"/></g>
+                  <text x="290" y="68" text-anchor="middle" fill="#9fd8ea">دریای خزر</text>
+                  <g fill="none" stroke="#5BC0DE" stroke-width="1.6" opacity=".45"><path d="M45 105L115 130L190 168L265 150L330 198L385 142L445 190L525 130"/><path d="M445 190L408 242L330 198"/></g>
+                  <g class="dashboard-map-flow" fill="none" stroke="#F4D6B0" stroke-width="2.4" stroke-linecap="round"><path d="M445 190Q250 40 45 105"/><path d="M445 190Q300 100 190 168"/><path d="M445 190Q355 110 265 150"/><path d="M445 190Q385 230 330 198"/><path d="M445 190L385 142"/><path d="M445 190L408 242"/><path d="M445 190L525 130"/></g>
+                  <g fill="none" stroke="#5BC0DE" stroke-width="2"><circle class="dashboard-map-halo" cx="45" cy="105" r="11"/><circle class="dashboard-map-halo h2" cx="190" cy="168" r="11"/><circle class="dashboard-map-halo h3" cx="330" cy="198" r="11"/><circle class="dashboard-map-halo h4" cx="525" cy="130" r="11"/><circle class="dashboard-map-halo h2" cx="445" cy="190" r="20"/><circle class="dashboard-map-halo h4" cx="445" cy="190" r="20"/></g>
+                  <g fill="#5BC0DE" stroke="#0B132B" stroke-width="3"><circle cx="45" cy="105" r="8"/><circle cx="115" cy="130" r="7"/><circle cx="190" cy="168" r="8"/><circle cx="265" cy="150" r="7"/><circle cx="330" cy="198" r="8"/><circle cx="385" cy="142" r="8"/><circle cx="408" cy="242" r="7"/><circle cx="525" cy="130" r="8"/></g>
+                  <circle cx="445" cy="190" r="15" fill="#F4D6B0" stroke="#0B132B" stroke-width="4"/>
+                  <g fill="#ffffff" text-anchor="middle" font-weight="500" style="paint-order:stroke;stroke:#0B132B;stroke-width:4px;stroke-linejoin:round"><text x="45" y="90">رامسر</text><text x="108" y="157">تنکابن</text><text x="186" y="198">چالوس</text><text x="262" y="132">نور</text><text x="325" y="230">آمل</text><text x="382" y="123">بابل</text><text x="408" y="272">قائم‌شهر</text><text x="528" y="112">بهشهر</text><text x="482" y="222" font-weight="800" fill="#F4D6B0">ساری</text></g>
+                </svg>
+              </div>
+            </section>
+    <div class="chip-row range-row" role="group" aria-label="بازهٔ اعضای جدید"><span>بازهٔ «اعضای جدید»:</span><template x-for="d in [7, 30, 90]" :key="d"><button type="button" class="chip" :aria-pressed="newRange === d" @click="newRange = d; loadStats()" x-text="new Intl.NumberFormat('fa-IR').format(d) + ' روز'"></button></template></div>
+    <section class="dashboard-stats" aria-label="شاخص‌های کانون">
+      <a class="dashboard-stat-card stat-blue" href="/admin/members/">
+        <span class="dashboard-stat-icon" aria-hidden="true">{icon:users}</span><span class="dashboard-stat-label">تعداد کل اعضا</span>
+        <strong class="dashboard-stat-value" :class="{ 'is-missing': value('members_total') === '---' }" x-text="value('members_total')">---</strong>
+        <span class="dashboard-stat-note" x-text="note('members_total', value('members_active') === '---' ? 'اعضای ثبت‌شده' : 'فعال ' + value('members_active') + ' · غیرفعال ' + value('members_inactive'))"></span>
+      </a>
+      <a class="dashboard-stat-card stat-indigo" href="/admin/members/requests/">
+        <span class="dashboard-stat-icon" aria-hidden="true">{icon:clock}</span><span class="dashboard-stat-label">درخواست‌های در انتظار بررسی</span>
+        <strong class="dashboard-stat-value" :class="{ 'is-missing': value('requests_pending') === '---' }" x-text="value('requests_pending')">---</strong>
+        <span class="dashboard-stat-note" x-text="note('requests_pending', 'مشاهده فهرست درخواست‌ها')"></span>
+      </a>
+      <a class="dashboard-stat-card stat-blue" href="/admin/members/?view=new">
+        <span class="dashboard-stat-icon" aria-hidden="true">{icon:userPlus}</span><span class="dashboard-stat-label">اعضای جدید</span>
+        <strong class="dashboard-stat-value" :class="{ 'is-missing': value('members_new') === '---' }" x-text="value('members_new')">---</strong>
+        <span class="dashboard-stat-note" x-text="note('members_new', 'در ' + new Intl.NumberFormat('fa-IR').format(newRange) + ' روز اخیر')"></span>
+      </a>
+      <a class="dashboard-stat-card stat-indigo" href="/admin/content/?view=published">
+        <span class="dashboard-stat-icon" aria-hidden="true">{icon:doc}</span><span class="dashboard-stat-label">مطالب منتشرشده</span>
+        <strong class="dashboard-stat-value" :class="{ 'is-missing': value('content_published') === '---' }" x-text="value('content_published')">---</strong>
+        <span class="dashboard-stat-note" x-text="note('content_published', value('content_drafts') === '---' ? 'اخبار و مطالب' : 'پیش‌نویس ' + value('content_drafts') + ' · زمان‌بندی ' + value('content_scheduled'))"></span>
+      </a>
+      <a class="dashboard-stat-card stat-blue" href="/admin/events/">
+        <span class="dashboard-stat-icon" aria-hidden="true">{icon:calendar}</span><span class="dashboard-stat-label">رویدادهای پیش‌رو</span>
+        <strong class="dashboard-stat-value" :class="{ 'is-missing': value('events_upcoming') === '---' }" x-text="value('events_upcoming')">---</strong>
+        <span class="dashboard-stat-note" x-text="note('events_upcoming', value('event_registrations') === '---' ? 'برنامه‌های آینده' : 'ثبت‌نام‌ها: ' + value('event_registrations'))"></span>
+      </a>
+      <a class="dashboard-stat-card stat-amber" href="/admin/messages/?view=unread">
+        <span class="dashboard-stat-icon" aria-hidden="true">{icon:mail}</span><span class="dashboard-stat-label">پیام‌های خوانده‌نشده</span>
+        <strong class="dashboard-stat-value" :class="{ 'is-missing': value('messages_unread') === '---' }" x-text="value('messages_unread')">---</strong>
+        <span class="dashboard-stat-note" x-text="note('messages_unread', 'مشاهده صندوق پیام‌ها')"></span>
+      </a>
+    </section>
+    <section class="dashboard-middle-grid" aria-label="نمودارها و تقویم">
+      <article class="dashboard-panel dashboard-chart-panel">
+        <div class="dashboard-panel-heading">
+          <div class="dashboard-panel-heading-main"><span class="dashboard-section-icon">{icon:chart}</span><div><h2 class="dashboard-section-title" x-text="chart.meta.title"></h2><p class="dashboard-section-subtitle" x-text="chartKey === 'requests' ? 'وضعیت فعلی' : (range === 6 ? '۶ ماه اخیر' : '۱۲ ماه اخیر')"></p></div></div>
+          <div class="chip-row" style="margin:0"><button type="button" class="chip" :aria-pressed="range === 6" @click="range = 6; loadChart()">۶ ماه</button><button type="button" class="chip" :aria-pressed="range === 12" @click="range = 12; loadChart()">۱۲ ماه</button></div>
+        </div>
+        <div class="chip-row"><template x-for="(c, k) in charts" :key="k"><button type="button" class="chip" :aria-pressed="chartKey === k" @click="chartKey = k" x-text="c.label"></button></template></div>
+        <div class="dashboard-chart-legend"><template x-for="(s, j) in chart.meta.series" :key="s"><span><i :class="barClass(j)"></i><span x-text="s"></span></span></template></div>
+        <div class="chart-frame">
+          <div class="dashboard-chart" role="img" :aria-label="chart.meta.title">
+            <div class="dashboard-chart-scale" aria-hidden="true"><template x-for="(t, i) in chart.scale" :key="i"><span x-text="t"></span></template></div>
+            <div class="dashboard-chart-content">
+              <div class="dashboard-chart-area"><template x-for="u in chart.units" :key="chartKey + u.key"><div class="dashboard-chart-unit"><template x-for="b in u.bars" :key="b.j"><span class="dashboard-chart-bar" :class="barClass(b.j)" :style="'--bar-height:' + b.h + '%'" :title="b.text"></span></template></div></template></div>
+              <div class="dashboard-chart-labels"><template x-for="l in chart.labels" :key="l"><span x-text="l"></span></template></div>
+            </div>
+          </div>
+          <div class="chart-overlay" x-show="chartState !== 'ready' || !chart.hasData"><div><div class="state-box" x-show="chartState === 'loading'"><span class="state-spinner"></span>در حال بارگذاری…</div>
+<div class="state-box" x-show="chartState === 'disconnected'" x-cloak><strong>آماده اتصال به بک‌اند</strong>پس از اتصال، داده‌های واقعی اینجا نمایش داده می‌شود.</div>
+<div class="state-box is-error" x-show="chartState === 'error'" x-cloak><strong>خطا در دریافت داده</strong><span x-text="chartError"></span></div>
+<div class="state-box" x-show="chartState === 'ready' && !chart.hasData" x-cloak><strong>داده‌ای وجود ندارد</strong></div></div></div>
+        </div>
+      </article>
+      <!-- CALENDAR -->
+    </section>
+    <section class="dashboard-lower-grid" aria-label="موارد نیازمند پیگیری، دسترسی سریع و فعالیت‌ها">
+      <article class="dashboard-panel dashboard-requests-panel">
+        <div class="dashboard-panel-heading">
+          <div class="dashboard-panel-heading-main"><span class="dashboard-section-icon">{icon:check}</span><div><h2 class="dashboard-section-title">موارد نیازمند پیگیری</h2><p class="dashboard-section-subtitle">آخرین درخواست‌ها، پیام‌ها، مطالب و رویدادها</p></div></div>
+          <a class="dashboard-text-link" :href="tabs[tab].href">مشاهده همه</a>
+        </div>
+        <div class="chip-row"><template x-for="(t, k) in tabs" :key="k"><button type="button" class="chip" :aria-pressed="tab === k" @click="setTab(k)" x-text="t.label"></button></template></div>
+        <div class="dashboard-table-wrap" tabindex="0" x-show="tableState === 'ready' && tableRows.length">
+          <table class="dashboard-table stack-table">
+            <thead><tr><template x-for="h in tabs[tab].head" :key="h"><th scope="col" x-text="h"></th></template><th scope="col">عملیات</th></tr></thead>
+            <tbody><template x-for="r in tableRows" :key="tab + r.id"><tr><template x-for="(c, i) in r.cells" :key="i"><td :data-label="tabs[tab].head[i]" x-text="c"></td></template><td data-label="عملیات"><a class="table-link" :href="tabs[tab].row + '?id=' + r.id" x-text="tabs[tab].action"></a></td></tr></template></tbody>
+          </table>
+        </div>
+        <div class="state-box" x-show="tableState === 'loading'"><span class="state-spinner"></span>در حال بارگذاری…</div>
+<div class="state-box" x-show="tableState === 'disconnected'" x-cloak><strong>آماده اتصال به بک‌اند</strong>پس از اتصال، داده‌های واقعی اینجا نمایش داده می‌شود.</div>
+<div class="state-box is-error" x-show="tableState === 'error'" x-cloak><strong>خطا در دریافت داده</strong><span x-text="tableError"></span></div>
+<div class="state-box" x-show="tableState === 'ready' && !tableRows.length" x-cloak><strong>داده‌ای وجود ندارد</strong></div>
+      </article>
+      <article class="dashboard-panel dashboard-quick-panel">
+        <div class="dashboard-panel-heading"><div class="dashboard-panel-heading-main"><span class="dashboard-section-icon">{icon:bolt}</span><div><h2 class="dashboard-section-title">دسترسی سریع</h2><p class="dashboard-section-subtitle">میانبر به بخش‌ها</p></div></div></div>
+        <div class="dashboard-quick-grid"><a class="dashboard-quick-link" href="/admin/members/create/" x-show="$store.app.can('members.create')"><span class="dashboard-quick-icon" aria-hidden="true">{icon:userPlus}</span><span class="dashboard-quick-label">افزودن عضو</span></a><a class="dashboard-quick-link" href="/admin/members/requests/" x-show="$store.app.can('members.view')"><span class="dashboard-quick-icon" aria-hidden="true">{icon:check}</span><span class="dashboard-quick-label">بررسی درخواست‌ها</span></a><a class="dashboard-quick-link" href="/admin/content/create/" x-show="$store.app.can('content.create')"><span class="dashboard-quick-icon" aria-hidden="true">{icon:doc}</span><span class="dashboard-quick-label">افزودن خبر یا مطلب</span></a><a class="dashboard-quick-link" href="/admin/events/create/" x-show="$store.app.can('events.create')"><span class="dashboard-quick-icon" aria-hidden="true">{icon:calendar}</span><span class="dashboard-quick-label">ایجاد رویداد</span></a><a class="dashboard-quick-link" href="/admin/messages/?view=unread" x-show="$store.app.can('messages.view')"><span class="dashboard-quick-icon" aria-hidden="true">{icon:mail}</span><span class="dashboard-quick-label">پیام‌های جدید</span></a><a class="dashboard-quick-link" href="/admin/media/?view=upload" x-show="$store.app.can('media.create')"><span class="dashboard-quick-icon" aria-hidden="true">{icon:upload}</span><span class="dashboard-quick-label">بارگذاری رسانه</span></a></div>
+      </article>
+      <article class="dashboard-panel dashboard-activity-panel">
+        <div class="dashboard-panel-heading"><div class="dashboard-panel-heading-main"><span class="dashboard-section-icon">{icon:clock}</span><div><h2 class="dashboard-section-title">فعالیت‌های اخیر</h2><p class="dashboard-section-subtitle">مدیران و سامانه</p></div></div></div>
+        <ul class="dashboard-activity-list" x-show="activities.length"><template x-for="a in activities" :key="a.id"><li class="dashboard-activity-item"><span class="dashboard-activity-icon" aria-hidden="true">{icon:bolt}</span><div><p class="dashboard-activity-title" x-text="a.action"></p><p class="dashboard-activity-detail" x-text="a.actor"></p></div><time class="dashboard-activity-time" x-text="a.time"></time></li></template></ul>
+        <div class="state-box" x-show="activityState === 'loading'"><span class="state-spinner"></span>در حال بارگذاری…</div>
+<div class="state-box" x-show="activityState === 'disconnected'" x-cloak><strong>آماده اتصال به بک‌اند</strong>پس از اتصال، داده‌های واقعی اینجا نمایش داده می‌شود.</div>
+<div class="state-box is-error" x-show="activityState === 'error'" x-cloak><strong>خطا در دریافت داده</strong><span x-text="''"></span></div>
+<div class="state-box" x-show="activityState === 'ready' && !activities.length" x-cloak><strong>داده‌ای وجود ندارد</strong></div>
+      </article>
+    </section>
+  </div>
+</div>

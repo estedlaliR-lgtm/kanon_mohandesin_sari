@@ -1,0 +1,3 @@
+<div class="state-box" x-show="state === 'loading'"><span class="state-spinner"></span>در حال بارگذاری…</div>
+<div class="state-box" x-show="state === 'disconnected'" x-cloak><strong>آماده اتصال به بک‌اند</strong>این اطلاعات پس از اتصال به سرویس سرور نمایش داده می‌شود.</div>
+<div class="state-box is-error" x-show="state === 'error'" x-cloak><strong>خطا در دریافت اطلاعات</strong><span x-text="error"></span><button type="button" class="chip" @click="refresh()">تلاش دوباره</button></div>

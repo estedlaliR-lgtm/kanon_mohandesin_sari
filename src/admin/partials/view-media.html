@@ -1,0 +1,28 @@
+<div class="application-page" x-data="mediaPage">
+  <p class="demo-flag" x-show="$store.app.demo" x-cloak>داده آزمایشی — این فایل‌ها واقعی نیستند</p>
+  <section class="application-page-intro"><p class="application-page-kicker">رسانه و فایل‌ها</p><h2 class="application-page-title">کتابخانه رسانه</h2><p class="application-page-summary">تصاویر و اسناد مورد استفاده در سایت.</p></section>
+  <p class="notice" :class="'is-' + flash?.kind" role="status" x-show="flash" x-text="flash?.message" x-cloak></p>
+  <section class="data-card" x-ref="upload" style="scroll-margin-top:110px" x-show="$store.app.can('media.create')">
+    <h3 class="card-title">بارگذاری فایل</h3>
+    <div class="form-field" style="margin-top:14px"><label for="media-file">انتخاب فایل</label><input id="media-file" x-ref="file" type="file" multiple @change="pick($event)"></div>
+    <p class="form-hint" x-text="limits ? 'حداکثر حجم هر فایل: ' + size(limits.max_bytes) : 'محدودیت نوع و حجم از تنظیمات سرور خوانده می‌شود (هنوز در دسترس نیست).'"></p>
+    <p class="notice is-error" x-show="uploadError" x-text="uploadError" x-cloak></p>
+    <div class="media-grid" x-show="picked.length"><template x-for="p in picked" :key="p.file.name"><div class="media-card"><img x-show="p.url" :src="p.url" alt=""><b x-text="p.file.name"></b><small x-text="size(p.file.size) + ' · هنوز بارگذاری نشده'"></small></div></template></div>
+    <div class="form-actions"><button type="button" class="page-button" @click="upload()">بارگذاری</button></div>
+  </section>
+  <section class="data-card">
+    <div class="data-toolbar">
+      <label class="page-search"><input type="search" x-model="q" @input.debounce.400ms="fetch()" placeholder="جست‌وجوی نام فایل" aria-label="جست‌وجوی نام فایل"></label>
+      <label class="filter-control">نوع<select x-model="type" @change="fetch()"><option value="">همه</option><option value="image">تصاویر</option><option value="document">اسناد و فایل‌ها</option></select></label>
+    </div>
+    <div class="state-box" x-show="state === 'loading'"><span class="state-spinner"></span>در حال بارگذاری…</div>
+    <div class="state-box" x-show="state === 'disconnected'" x-cloak><strong>آماده اتصال به بک‌اند</strong></div>
+    <div class="state-box is-error" x-show="state === 'error'" x-cloak><strong>خطا در دریافت داده</strong><span x-text="error"></span></div>
+    <div class="state-box" x-show="state === 'ready' && !items.length" x-cloak><strong>فایلی وجود ندارد</strong></div>
+    <div class="media-grid" x-show="state === 'ready'"><template x-for="m in items" :key="m.id"><article class="media-card">
+      <img x-show="isImage(m)" :src="isImage(m) ? m.url : ''" :alt="m.name" loading="lazy"><span class="media-thumb" x-show="!isImage(m)" x-text="m.type"></span>
+      <b :title="m.name" x-text="m.name"></b><small x-text="m.type"></small><small x-text="size(m.size) + ' · ' + date(m.created_at)"></small>
+      <div class="row-actions"><a :href="m.url" target="_blank" rel="noopener">مشاهده</a><button type="button" class="is-danger" x-show="$store.app.can('media.delete')" @click="remove(m)">حذف</button></div>
+    </article></template></div>
+  </section>
+</div>

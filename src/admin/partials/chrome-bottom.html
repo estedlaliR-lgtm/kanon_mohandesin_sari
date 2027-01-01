@@ -1,0 +1,19 @@
+  </main>
+
+  <nav class="mobile-bottom-navigation" aria-label="ناوبری سریع موبایل">
+    <a class="mobile-bottom-link" href="/admin/" :class="{ 'is-active': activeItem === 'dashboard' }">{icon:home}<span>پیشخوان</span></a>
+    <a class="mobile-bottom-link" href="/admin/members/" :class="{ 'is-active': activeItem === 'members' }">{icon:users}<span>اعضا</span></a>
+    <a class="mobile-bottom-link" href="/admin/members/requests/">{icon:check}<span>درخواست‌ها</span></a>
+    <a class="mobile-bottom-link" href="/admin/messages/" :class="{ 'is-active': activeItem === 'messages' }">{icon:mail}<span>پیام‌ها</span></a>
+  </nav>
+
+  <dialog class="admin-dialog" x-data x-ref="confirm" x-effect="$store.confirm.open ? $refs.confirm.showModal() : $refs.confirm.close()" @cancel.prevent="$store.confirm.answer(false)" aria-labelledby="confirm-title">
+    <h2 id="confirm-title" x-text="$store.confirm.title"></h2>
+    <p x-text="$store.confirm.message"></p>
+    <p class="notice is-error" x-show="$store.confirm.irreversible">هشدار: این عملیات برگشت‌ناپذیر است.</p>
+    <div class="form-actions">
+      <button type="button" class="page-button" :class="{ 'is-danger': $store.confirm.irreversible }" @click="$store.confirm.answer(true)" x-text="$store.confirm.okLabel"></button>
+      <button type="button" class="page-button page-button-quiet" @click="$store.confirm.answer(false)">انصراف</button>
+    </div>
+  </dialog>
+</div>

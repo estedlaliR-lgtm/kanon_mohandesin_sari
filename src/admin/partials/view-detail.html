@@ -1,0 +1,27 @@
+<div class="application-page" x-data="detailPage(document.body.dataset.key)">
+  <p class="demo-flag" x-show="$store.app.demo" x-cloak>داده آزمایشی — این اطلاعات واقعی نیست</p>
+  <section class="application-page-intro">
+    <p class="application-page-kicker" x-text="document.body.dataset.kicker"></p>
+    <h2 class="application-page-title" x-text="record ? (record.name || record.subject) : document.body.dataset.title"></h2>
+    <div class="form-actions" style="margin-top:14px">
+      <template x-for="a in actions" :key="a.label"><span style="display:contents"><template x-if="a.type === 'link'"><a class="page-button" :href="hrefFor(a)" x-text="a.label"></a></template><template x-if="a.type !== 'link'"><button type="button" class="page-button page-button-quiet" :class="{ 'is-danger': a.type === 'delete' }" @click="act(a)" x-text="a.label"></button></template></span></template>
+      <a class="page-button page-button-quiet" :href="cfg.back">بازگشت به فهرست</a>
+    </div>
+  </section>
+  <p class="notice" :class="'is-' + flash?.kind" role="status" x-show="flash" x-text="flash?.message" x-cloak></p>
+  <div class="state-box" x-show="state === 'loading'"><span class="state-spinner"></span>در حال بارگذاری…</div>
+  <div class="state-box" x-show="state === 'disconnected'" x-cloak><strong>آماده اتصال به بک‌اند</strong>ساختار این صفحه آماده است؛ اطلاعات و دکمه‌های تعیین تکلیف پس از اتصال فعال می‌شوند.</div>
+  <div class="state-box" x-show="state === 'missing'" x-cloak><strong>رکوردی انتخاب نشده است</strong>از فهرست یک مورد را باز کنید.</div>
+  <div class="state-box is-error" x-show="state === 'error'" x-cloak><strong>خطا در دریافت داده</strong><span x-text="error"></span></div>
+  <template x-for="[title, fields] in cfg.sections" :key="title">
+    <section class="data-card"><h3 class="card-title" x-text="title" style="margin-bottom:16px"></h3><dl class="kv"><template x-for="[k, label, type] in fields" :key="k"><div><dt x-text="label"></dt><dd x-text="value(k, type)"></dd></div></template></dl></section>
+  </template>
+  <template x-for="[k, title] in cfg.lists" :key="k">
+    <section class="data-card"><h3 class="card-title" x-text="title"></h3>
+      <ul><template x-for="(it, i) in items(k)" :key="i"><li><a class="table-link" x-show="it.url" :href="it.url" x-text="it.name"></a><span x-show="!it.url" x-text="it.text || it.name"></span></li></template></ul>
+      <p class="form-hint" x-show="!items(k).length" x-text="record ? 'موردی ثبت نشده است.' : 'پس از اتصال به بک‌اند نمایش داده می‌شود.'"></p>
+    </section>
+  </template>
+  <section class="data-card" x-show="cfg.note"><div class="form-field"><label for="note">یادداشت داخلی</label><textarea id="note" rows="3" x-model="note"></textarea></div><div class="form-actions"><button type="button" class="page-button" @click="addText('notes')">ثبت یادداشت</button></div></section>
+  <section class="data-card" x-show="cfg.reply"><div class="form-field"><label for="reply">پاسخ به پیام</label><textarea id="reply" rows="5" x-model="reply"></textarea></div><p class="form-hint">ارسال پاسخ به زیرساخت ایمیل یا پیامک در سرور نیاز دارد.</p><div class="form-actions"><button type="button" class="page-button" @click="addText('replies')">ارسال پاسخ</button></div></section>
+</div>

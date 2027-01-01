@@ -5,7 +5,8 @@
   "main": "index.js",
   "scripts": {
     "css:watch": "tailwindcss -i ./src/input.css -o ./output.css --watch",
-    "css:build": "tailwindcss -i ./src/input.css -o ./output.css",
+    "css:build": "tailwindcss -i ./src/input.css -o ./output.css && npm run css:admin",
+    "css:admin": "tailwindcss -i ./src/admin/css/tailwind.input.css -o ./src/admin/css/tailwind.css",
     "dev": "vite --host 127.0.0.1",
     "build": "npm run css:build && vite build"
   },

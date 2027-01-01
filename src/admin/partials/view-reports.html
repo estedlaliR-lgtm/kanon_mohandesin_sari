@@ -1,0 +1,24 @@
+<div class="application-page" x-data="reportsPage">
+  <p class="demo-flag" x-show="$store.app.demo" x-cloak>داده آزمایشی — این گزارش واقعی نیست</p>
+  <section class="application-page-intro"><p class="application-page-kicker">گزارش‌ها و آمار</p><h2 class="application-page-title">گزارش‌های کانون</h2><p class="application-page-summary">گزارش‌ها فقط از داده‌های ثبت‌شده در سرور تولید می‌شوند.</p></section>
+  <section class="data-card">
+    <form class="data-toolbar" @submit.prevent="run()">
+      <label class="filter-control">نوع گزارش<select x-model="type" @change="run()"><template x-for="(l, k) in types" :key="k"><option :value="k" x-text="l"></option></template></select></label>
+      <label class="filter-control">از<input type="text" x-model="from"></label><label class="filter-control">تا<input type="text" x-model="to"></label>
+      <button type="submit" class="page-button">نمایش گزارش</button><span class="toolbar-spacer"></span>
+      <button type="button" class="page-button page-button-quiet" :disabled="!hasRows" @click="exportCsv()">خروجی CSV</button>
+      <button type="button" class="page-button page-button-quiet" :disabled="!hasRows" @click="print()">چاپ</button>
+    </form>
+    <p class="notice is-error" x-show="dateError" x-text="dateError" x-cloak></p>
+    <div class="state-box" x-show="state === 'loading'"><span class="state-spinner"></span>در حال بارگذاری…</div>
+    <div class="state-box" x-show="state === 'disconnected'" x-cloak><strong>پس از اتصال به بک‌اند فعال می‌شود</strong></div>
+    <div class="state-box is-error" x-show="state === 'error'" x-cloak><strong>خطا در دریافت داده</strong><span x-text="error"></span></div>
+    <div class="state-box" x-show="state === 'ready' && !hasRows" x-cloak><strong>در این بازه داده‌ای وجود ندارد</strong></div>
+    <div x-show="state === 'ready' && hasRows" x-cloak>
+      <div class="chart-frame"><div class="dashboard-chart"><div class="dashboard-chart-scale" aria-hidden="true"></div><div class="dashboard-chart-content">
+        <div class="dashboard-chart-area"><template x-for="b in bars" :key="type + b.i"><div class="dashboard-chart-unit"><span class="dashboard-chart-bar bar-submitted" :style="'--bar-height:' + b.h + '%'" :title="b.label + ': ' + b.text"></span></div></template></div>
+        <div class="dashboard-chart-labels"><template x-for="b in bars" :key="b.i"><span x-text="b.label + ' (' + b.text + ')'"></span></template></div></div></div></div>
+      <div class="table-scroll" style="margin-top:22px"><table class="records-table"><thead><tr><template x-for="c in data?.columns || []" :key="c"><th x-text="c"></th></template></tr></thead><tbody><template x-for="(r, i) in data?.rows || []" :key="i"><tr><template x-for="(c, j) in r" :key="j"><td x-text="cellText(c)"></td></template></tr></template></tbody></table></div>
+    </div>
+  </section>
+</div>

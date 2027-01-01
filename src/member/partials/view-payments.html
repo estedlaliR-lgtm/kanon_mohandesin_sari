@@ -1,0 +1,40 @@
+<div class="application-page" x-data="paymentsPage">
+  <section class="application-page-intro">
+    <h2 class="application-page-title" x-text="document.body.dataset.title"></h2>
+    <p class="application-page-summary" x-text="document.body.dataset.summary"></p>
+  </section>
+  <p class="notice" :class="'is-' + flash?.kind" role="status" x-show="flash" x-text="flash?.message" x-cloak></p>
+  <!-- STATE -->
+  <template x-if="state === 'ready'"><div class="stack">
+    <p class="notice">پرداخت آنلاین هنوز فعال نیست. هیچ اطلاعات کارت بانکی در این سامانه دریافت نمی‌شود.</p>
+    <div class="member-stats">
+      <div class="dashboard-stat-card"><span class="dashboard-stat-label">مبلغ پرداخت‌نشده</span><span class="dashboard-stat-value is-small" x-text="debt ? toman(debt) : 'ندارید'"></span></div>
+      <div class="dashboard-stat-card"><span class="dashboard-stat-label">حق عضویت جاری</span><span class="dashboard-stat-value is-small" x-text="membershipFee ? toman(membershipFee.amount) : 'تسویه'"></span><span class="muted" x-show="membershipFee?.due_date" x-text="'مهلت: ' + date(membershipFee?.due_date)"></span></div>
+    </div>
+    <section class="data-card">
+      <div class="row between"><h3 class="card-title">فهرست پرداخت‌ها</h3><label class="filter-control">وضعیت<select x-model="status"><option value="">همه</option><template x-for="o in statuses" :key="o.value"><option :value="o.value" x-text="o.label"></option></template></select></label></div>
+      <div class="table-scroll" x-show="rows.length">
+        <table class="records-table stack-table">
+          <thead><tr><th>بابت</th><th>مبلغ</th><th>تاریخ</th><th>شماره پیگیری</th><th>وضعیت</th><th>عملیات</th></tr></thead>
+          <tbody><template x-for="p in rows" :key="p.id"><tr>
+            <td data-label="بابت" x-text="p.title"></td><td data-label="مبلغ" x-text="toman(p.amount)"></td><td data-label="تاریخ" x-text="date(p.date)"></td>
+            <td data-label="پیگیری" x-text="p.ref || '—'"></td><td data-label="وضعیت"><span class="status-pill" :class="tone(p.status)" x-text="statusText(p)"></span></td>
+            <td data-label="عملیات"><div class="row"><button type="button" class="chip is-small" x-show="payable(p)" @click="pay(p)">پرداخت</button><button type="button" class="chip is-small" x-show="p.status === 'paid'" @click="openReceipt(p)">رسید</button><span class="muted" x-show="!payable(p) && p.status !== 'paid'">—</span></div></td>
+          </tr></template></tbody>
+        </table>
+      </div>
+      <div class="state-box" x-show="!rows.length"><strong>موردی برای نمایش نیست</strong></div>
+    </section>
+    <section class="data-card">
+      <h3 class="card-title">هزینهٔ دوره‌ها و رویدادها</h3>
+      <ul class="member-list"><template x-for="o in fees" :key="o.href"><li><a class="grow" :href="o.href"><span x-text="o.title"></span><small x-text="o.kind + ' · ' + date(o.start_date)"></small></a><b x-text="toman(o.fee)"></b></li></template></ul>
+      <p class="muted" x-show="!fees.length">مورد هزینه‌داری اعلام نشده است.</p>
+    </section>
+  </div></template>
+  <dialog class="admin-dialog print-area" x-ref="receipt">
+    <h2>رسید پرداخت</h2>
+    <p class="demo-flag" x-show="$store.app.demo">نمونهٔ آزمایشی — رسید واقعی نیست و اعتبار ندارد</p>
+    <dl class="kv"><div><dt>بابت</dt><dd x-text="receipt?.title"></dd></div><div><dt>مبلغ</dt><dd x-text="toman(receipt?.amount)"></dd></div><div><dt>تاریخ</dt><dd x-text="date(receipt?.date)"></dd></div><div><dt>شماره پیگیری</dt><dd x-text="receipt?.ref || '—'"></dd></div></dl>
+    <div class="form-actions no-print"><a class="page-button" x-show="safeUrl(receipt?.receipt_url)" :href="safeUrl(receipt?.receipt_url)">دریافت رسید رسمی</a><button type="button" class="page-button" @click="print()">چاپ / ذخیرهٔ PDF</button><button type="button" class="page-button page-button-quiet" @click="$refs.receipt.close()">بستن</button></div>
+  </dialog>
+</div>

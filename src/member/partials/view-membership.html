@@ -1,0 +1,60 @@
+<div class="application-page" x-data="membershipPage">
+  <section class="application-page-intro">
+    <h2 class="application-page-title" x-text="document.body.dataset.title"></h2>
+    <p class="application-page-summary" x-text="document.body.dataset.summary"></p>
+  </section>
+  <p class="notice" :class="'is-' + flash?.kind" role="status" x-show="flash" x-text="flash?.message" x-cloak></p>
+  <!-- STATE -->
+  <template x-if="state === 'ready'"><div class="stack">
+    <section class="data-card print-card">
+      <div class="row between"><h3 class="card-title">کارت عضویت دیجیتال</h3><button type="button" class="page-button no-print" @click="print()">چاپ / ذخیرهٔ PDF</button></div>
+      <p class="notice is-error no-print" x-show="!valid" x-text="'این کارت معتبر نیست — وضعیت: ' + label('membership', status)"></p>
+      <div class="member-card" :class="{ 'is-invalid': !valid }" style="margin-top:16px">
+        <header><img src="/pwa-icons/icon-192.png" alt="نشان کانون"><span>کانون مهندسین ساری<br><small>کارت عضویت</small></span></header>
+        <span class="member-card-photo"><img x-show="data.me?.avatar_url" :src="safeImg(data.me?.avatar_url)" alt="تصویر عضو"><span x-show="!data.me?.avatar_url">{icon:user}</span></span>
+        <dl>
+          <dt>نام</dt><dd x-text="data.me?.name"></dd>
+          <dt>شماره</dt><dd x-text="m.number"></dd>
+          <dt>نوع</dt><dd x-text="m.type"></dd>
+          <dt>وضعیت</dt><dd x-text="label('membership', status)"></dd>
+          <dt>اعتبار تا</dt><dd x-text="date(m.expires_at)"></dd>
+        </dl>
+        <div class="member-qr">
+          <img x-show="safeImg(m.qr_url)" :src="safeImg(m.qr_url)" alt="QR اعتبارسنجی">
+          <template x-if="!safeImg(m.qr_url)"><div><div class="qr-sample" role="img" aria-label="طرح نمایشی QR، قابل اسکن نیست" style="margin:auto"><template x-for="(on, i) in cells" :key="i"><i :class="{ on }"></i></template></div>QR نمایشی — اعتبارسنجی نیست</div></template>
+        </div>
+        <p class="member-card-sample" x-show="$store.app.demo">نمونهٔ آزمایشی — فاقد اعتبار</p>
+        <span class="member-card-stamp" x-show="!valid" x-text="label('membership', status)"></span>
+      </div>
+    </section>
+    <section class="data-card">
+      <h3 class="card-title">اطلاعات عضویت</h3>
+      <dl class="kv" style="margin-top:14px">
+        <div><dt>شماره عضویت</dt><dd x-text="m.number"></dd></div>
+        <div><dt>نوع عضویت</dt><dd x-text="m.type"></dd></div>
+        <div><dt>وضعیت</dt><dd><span class="status-pill" :class="tone(status)" x-text="label('membership', status)"></span></dd></div>
+        <div><dt>تاریخ شروع</dt><dd x-text="date(m.started_at)"></dd></div>
+        <div><dt>پایان اعتبار</dt><dd x-text="date(m.expires_at)"></dd></div>
+        <div><dt>درخواست تمدید</dt><dd x-text="renewal ? label('request', renewal.status) : 'ثبت نشده'"></dd></div>
+      </dl>
+    </section>
+    <section class="data-card">
+      <h3 class="card-title">تمدید عضویت</h3>
+      <p class="notice" x-text="remaining"></p>
+      <ol><li>مدارک خود را در بخش «مدارک و فایل‌های من» بررسی و به‌روز کنید.</li><li>درخواست تمدید را ثبت کنید و نتیجه را در «درخواست‌های من» پیگیری کنید.</li><li>حق عضویت را طبق اعلام امور مالی پرداخت کنید (پرداخت آنلاین هنوز فعال نیست).</li></ol>
+      <div class="row">
+        <a class="page-button" href="/member/requests/?new=membership" x-show="!renewal || ['approved','rejected','closed'].includes(renewal.status)">ثبت درخواست تمدید</a>
+        <a class="page-button" :href="'/member/requests/?id=' + renewal?.id" x-show="renewal && !['approved','rejected','closed'].includes(renewal.status)">پیگیری درخواست تمدید</a>
+        <a class="page-button page-button-quiet" href="/member/requests/?new=card">صدور یا اصلاح کارت</a>
+      </div>
+    </section>
+    <div class="member-grid">
+      <section class="data-card"><h3 class="card-title">سوابق تمدید</h3>
+        <ul class="member-list"><template x-for="(r, i) in m.renewals || []" :key="i"><li><span class="grow"><b x-text="date(r.date)"></b><small x-text="'اعتبار تا ' + date(r.expires_at)"></small></span><span class="muted" x-text="r.note"></span></li></template></ul>
+        <p class="muted" x-show="!m.renewals?.length">سابقه‌ای ثبت نشده است.</p></section>
+      <section class="data-card"><div class="row between"><h3 class="card-title">مدارک مرتبط</h3><a class="panel-link" href="/member/documents/">مدیریت</a></div>
+        <ul class="member-list"><template x-for="x in list('documents')" :key="x.id"><li><span class="grow"><b x-text="label('documentType', x.type)"></b><small x-text="x.name"></small></span><span class="status-pill" :class="tone(x.status)" x-text="label('document', x.status)"></span></li></template></ul>
+        <p class="muted" x-show="!list('documents').length">مدرکی بارگذاری نشده است.</p></section>
+    </div>
+  </div></template>
+</div>

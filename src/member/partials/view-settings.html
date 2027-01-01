@@ -1,0 +1,41 @@
+<div class="application-page" x-data="{}">
+  <section class="application-page-intro">
+    <h2 class="application-page-title" x-text="document.body.dataset.title"></h2>
+    <p class="application-page-summary" x-text="document.body.dataset.summary"></p>
+  </section>
+  
+  <section class="data-card" x-data="accountInfo">
+    <h3 class="card-title">اطلاعات پایهٔ حساب</h3>
+    <dl class="kv" style="margin-top:14px">
+      <div><dt>نام</dt><dd x-text="data.profile ? data.profile.first_name + ' ' + data.profile.last_name : '---'"></dd></div>
+      <div><dt>شماره عضویت</dt><dd x-text="data.membership?.number || '---'"></dd></div>
+      <div><dt>وضعیت عضویت</dt><dd x-text="data.membership ? label('membership', status(data.membership)) : '---'"></dd></div>
+      <div><dt>اتصال سامانه</dt><dd x-text="$store.app.demo ? 'حالت آزمایشی' : connectedNow ? 'متصل' : 'آماده اتصال'"></dd></div>
+    </dl>
+  </section>
+  <section class="data-card" x-data="passwordForm">
+    <h3 class="card-title">تغییر رمز عبور</h3>
+    <p class="card-subtitle">تغییر واقعی رمز پس از اتصال سرویس احراز هویت فعال می‌شود.</p>
+    <form class="standard-form" @submit.prevent="submit()" novalidate style="margin-top:16px">
+      <div x-data="{ get formFields() { return passFields } }"><!-- FIELDS --></div>
+      <p class="notice" :class="'is-' + result?.kind" role="status" x-show="result" x-text="result?.message" x-cloak></p>
+      <div class="form-actions"><button type="submit" class="page-button" :disabled="busy">تغییر رمز</button></div>
+    </form>
+  </section>
+  <section class="data-card" x-data="contactForm">
+    <h3 class="card-title">اطلاعات تماس</h3>
+    <form class="standard-form" @submit.prevent="save()" novalidate style="margin-top:16px">
+      <div x-data="{ get formFields() { return [{ name: 'mobile', label: 'شماره تلفن همراه', type: 'mobile', required: true }, { name: 'email', label: 'ایمیل', type: 'email' }, { name: 'address', label: 'نشانی', type: 'textarea', wide: true }] } }"><!-- FIELDS --></div>
+      <p class="notice" :class="'is-' + result?.kind" role="status" x-show="result" x-text="result?.message" x-cloak></p>
+      <div class="form-actions"><button type="submit" class="page-button" :disabled="busy">ذخیره</button><button type="button" class="page-button page-button-quiet" @click="cancel()" :disabled="!dirty">انصراف</button></div>
+    </form>
+  </section>
+  <section class="data-card" x-data="preferencesForm">
+    <h3 class="card-title">ترجیحات اعلان‌ها</h3>
+    <!-- STATE -->
+    <div x-show="state === 'ready'"><div class="settings-options"><template x-for="(l, k) in labels" :key="k"><label><input type="checkbox" x-model="values[k]"><span x-text="l"></span></label></template></div>
+    <p class="notice" style="margin-top:16px" :class="'is-' + flash?.kind" role="status" x-show="flash" x-text="flash?.message"></p>
+    <div class="form-actions"><button type="button" class="page-button" @click="save()">ذخیرهٔ ترجیحات</button></div></div>
+  </section>
+  <section class="data-card"><h3 class="card-title">خروج</h3><div class="form-actions"><button type="button" class="page-button page-button-quiet" @click="logout()">خروج از حساب</button></div></section>
+</div>

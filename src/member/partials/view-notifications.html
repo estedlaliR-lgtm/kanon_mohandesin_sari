@@ -1,0 +1,20 @@
+<div class="application-page" x-data="notificationsPage">
+  <section class="application-page-intro">
+    <h2 class="application-page-title" x-text="document.body.dataset.title"></h2>
+    <p class="application-page-summary" x-text="document.body.dataset.summary"></p>
+  </section>
+  <p class="notice" :class="'is-' + flash?.kind" role="status" x-show="flash" x-text="flash?.message" x-cloak></p>
+  <!-- STATE -->
+  <section class="data-card" x-show="state === 'ready'" x-cloak>
+    <div class="row between">
+      <div class="row"><template x-for="(l, k) in { all: 'همه', unread: 'خوانده‌نشده', read: 'خوانده‌شده' }" :key="k"><button type="button" class="chip" :class="{ 'is-active': filter === k }" :aria-pressed="filter === k" @click="filter = k" x-text="l + (k === 'unread' && unread ? ' (' + fa(unread) + ')' : '')"></button></template></div>
+      <button type="button" class="page-button page-button-quiet" @click="markAll()" :disabled="!unread">خواندن همه</button>
+    </div>
+    <ul class="member-list" style="margin-top:14px"><template x-for="n in rows" :key="n.id"><li :class="{ 'is-unread': !n.read }">
+      <span class="grow"><b x-text="n.title"></b><small x-text="label('notification', n.type) + ' · ' + dateTime(n.at)"></small><small x-text="n.body"></small></span>
+      <button type="button" class="chip is-small" x-show="n.href" @click="open(n)">مشاهدهٔ صفحهٔ مرتبط</button>
+      <button type="button" class="chip is-small" x-show="!n.read" @click="mark(n)">خوانده شد</button>
+    </li></template></ul>
+    <div class="state-box" x-show="!rows.length"><strong>اعلانی در این بخش نیست</strong></div>
+  </section>
+</div>

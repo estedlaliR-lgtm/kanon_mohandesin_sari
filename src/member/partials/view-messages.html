@@ -1,0 +1,38 @@
+<div class="application-page" x-data="messagesPage">
+  <section class="application-page-intro">
+    <h2 class="application-page-title" x-text="document.body.dataset.title"></h2>
+    <p class="application-page-summary" x-text="document.body.dataset.summary"></p>
+  </section>
+  <p class="notice" :class="'is-' + flash?.kind" role="status" x-show="flash" x-text="flash?.message" x-cloak></p>
+  <!-- STATE -->
+  <div class="member-grid" x-show="state === 'ready' || state === 'disconnected'">
+    <section class="data-card">
+      <div class="row between"><h3 class="card-title">مکاتبات من</h3><button type="button" class="page-button" @click="compose()">پیام جدید</button></div>
+      <ul class="member-list"><template x-for="m in list('messages')" :key="m.id"><li :class="{ 'is-unread': m.unread }">
+        <span class="grow"><b x-text="m.subject"></b><small x-text="label('department', m.department) + ' · ' + date(m.created_at)"></small></span>
+        <span class="status-pill" :class="tone(m.status)" x-text="label('message', m.status)"></span>
+        <button type="button" class="chip is-small" @click="show(m)">مشاهده</button>
+      </li></template></ul>
+      <div class="state-box" x-show="state === 'ready' && !list('messages').length"><strong>هنوز پیامی ندارید</strong>با «پیام جدید» با کانون در تماس باشید.</div>
+    </section>
+    <section class="data-card">
+      <template x-if="composing"><form class="standard-form" @submit.prevent="submit(msgFields)" novalidate>
+        <h3 class="card-title">پیام جدید</h3>
+        <div x-data="{ get formFields() { return msgFields } }"><!-- FIELDS --></div>
+        <p class="notice" :class="'is-' + result?.kind" role="status" x-show="result" x-text="result?.message" x-cloak></p>
+        <div class="form-actions"><button type="submit" class="page-button" :disabled="busy">ارسال</button><button type="button" class="page-button page-button-quiet" @click="composing = false">انصراف</button></div>
+      </form></template>
+      <template x-if="!composing && selected"><div>
+        <h3 class="card-title" x-text="selected.subject"></h3>
+        <p class="muted" x-text="label('message', selected.status)"></p>
+        <div class="thread"><template x-for="(t, i) in selected.thread" :key="i"><div class="bubble" :class="t.from === 'member' ? 'mine' : 'theirs'"><small x-text="(t.from === 'member' ? 'شما' : 'کانون') + ' · ' + dateTime(t.at)"></small><p x-text="t.text"></p><template x-for="(a, j) in t.attachments || []" :key="j"><small class="row">پیوست: <a class="panel-link" x-show="safeUrl(a.url)" :href="safeUrl(a.url)" x-text="a.name"></a><span x-show="!safeUrl(a.url)" x-text="a.name"></span></small></template></div></template></div>
+        <form class="standard-form" @submit.prevent="submit(replyFields)" novalidate x-show="selected.status !== 'archived'">
+          <div x-data="{ get formFields() { return replyFields } }"><!-- FIELDS --></div>
+          <p class="notice" :class="'is-' + result?.kind" role="status" x-show="result" x-text="result?.message" x-cloak></p>
+          <div class="form-actions"><button type="submit" class="page-button" :disabled="busy">ارسال پیگیری</button></div>
+        </form>
+      </div></template>
+      <p class="muted" x-show="!composing && !selected">برای مشاهده، پیامی را انتخاب کنید یا پیام جدید بنویسید.</p>
+    </section>
+  </div>
+</div>

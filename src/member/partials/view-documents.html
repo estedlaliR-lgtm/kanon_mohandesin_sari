@@ -1,0 +1,35 @@
+<div class="application-page" x-data="documentsPage">
+  <section class="application-page-intro">
+    <h2 class="application-page-title" x-text="document.body.dataset.title"></h2>
+    <p class="application-page-summary" x-text="document.body.dataset.summary"></p>
+  </section>
+  <p class="notice" :class="'is-' + flash?.kind" role="status" x-show="flash" x-text="flash?.message" x-cloak></p>
+  <!-- STATE -->
+  <template x-if="state === 'ready'"><div class="stack">
+    <p class="notice" x-show="$store.app.demo">بارگذاری آزمایشی است: فقط نام و حجم فایل نمایش داده می‌شود و خود فایل به سرور ارسال یا ذخیره نمی‌شود.</p>
+    <section class="data-card">
+      <div class="row between"><h3 class="card-title">مدارک من</h3><button type="button" class="page-button" @click="open()">بارگذاری مدرک جدید</button></div>
+      <ul class="member-list"><template x-for="x in list('documents')" :key="x.id"><li>
+        <span class="grow"><b x-text="label('documentType', x.type)"></b><small x-text="x.name + ' · ' + size(x.size) + ' · ' + date(x.created_at)"></small><small x-show="x.note" x-text="'توضیح مدیر: ' + x.note"></small></span>
+        <span class="status-pill" :class="tone(x.status)" x-text="label('document', x.status)"></span>
+        <a class="chip is-small" x-show="safeUrl(x.url)" :href="safeUrl(x.url)">دریافت</a>
+        <button type="button" class="chip is-small" @click="open(x)">جایگزینی</button>
+        <button type="button" class="chip is-small" x-show="x.status !== 'approved'" @click="remove(x)">حذف</button>
+      </li></template></ul>
+      <div class="state-box" x-show="!list('documents').length"><strong>مدرکی بارگذاری نشده است</strong>با «بارگذاری مدرک جدید» شروع کنید.</div>
+    </section>
+    <section class="data-card">
+      <h3 class="card-title">مدارک و گواهی‌های صادرشده برای شما</h3>
+      <ul class="member-list"><template x-for="x in issued" :key="x.id"><li><span class="grow"><b x-text="x.name"></b><small x-text="date(x.created_at)"></small></span><a class="chip is-small" x-show="safeUrl(x.url)" :href="safeUrl(x.url)">دریافت</a><button type="button" class="chip is-small" disabled x-show="!safeUrl(x.url)">فایل معتبری موجود نیست</button></li></template></ul>
+      <p class="muted" x-show="!issued.length">موردی صادر نشده است.</p>
+    </section>
+  </div></template>
+  <dialog class="admin-dialog" x-ref="upload">
+    <form class="standard-form" @submit.prevent="submit()" novalidate>
+      <h2 x-text="replacing ? 'جایگزینی: ' + replacing.name : 'بارگذاری مدرک'"></h2>
+      <div x-data="{ get formFields() { return fields } }"><!-- FIELDS --></div>
+      <p class="notice" :class="'is-' + result?.kind" role="status" x-show="result" x-text="result?.message" x-cloak></p>
+      <div class="form-actions"><button type="submit" class="page-button" :disabled="busy">ارسال</button><button type="button" class="page-button page-button-quiet" @click="$refs.upload.close()">انصراف</button></div>
+    </form>
+  </dialog>
+</div>

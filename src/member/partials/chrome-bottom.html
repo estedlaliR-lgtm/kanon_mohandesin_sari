@@ -1,0 +1,19 @@
+  </main>
+
+  <nav class="mobile-bottom-navigation member-bottom" aria-label="ناوبری سریع موبایل">
+    <a class="mobile-bottom-link" href="/member/dashboard/" :class="{ 'is-active': activeItem === 'dashboard' }">{icon:home}<span>پیشخوان</span></a>
+    <a class="mobile-bottom-link" href="/member/requests/" :class="{ 'is-active': activeItem === 'requests' }">{icon:check}<span>درخواست‌ها</span></a>
+    <a class="mobile-bottom-link" href="/member/membership/" :class="{ 'is-active': activeItem === 'membership' }">{icon:card}<span>کارت من</span></a>
+    <a class="mobile-bottom-link" href="/member/payments/" :class="{ 'is-active': activeItem === 'payments' }">{icon:wallet}<span>پرداخت‌ها</span></a>
+    <button type="button" class="mobile-bottom-link" @click="toggleSidebar()">{icon:more}<span>بیشتر</span></button>
+  </nav>
+
+  <dialog class="admin-dialog" x-data x-ref="confirm" x-effect="$store.confirm.open ? $refs.confirm.showModal() : $refs.confirm.close()" @cancel.prevent="$store.confirm.answer(false)" aria-labelledby="confirm-title">
+    <h2 id="confirm-title" x-text="$store.confirm.title"></h2>
+    <p x-text="$store.confirm.message"></p>
+    <div class="form-actions">
+      <button type="button" class="page-button" @click="$store.confirm.answer(true)" x-text="$store.confirm.okLabel"></button>
+      <button type="button" class="page-button page-button-quiet" x-show="!$store.confirm.single" @click="$store.confirm.answer(false)">انصراف</button>
+    </div>
+  </dialog>
+</div>

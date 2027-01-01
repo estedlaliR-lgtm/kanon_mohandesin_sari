@@ -1,0 +1,47 @@
+<div class="application-page" x-data="dashboardPage">
+  <section class="member-hero" aria-label="خوشامدگویی">
+    <span class="member-avatar" aria-hidden="true"><img x-show="data.me?.avatar_url" :src="safeImg(data.me?.avatar_url)" alt="" x-cloak><span x-show="!data.me?.avatar_url" x-text="name.charAt(0)"></span></span>
+    <div class="member-hero-copy">
+      <p x-text="todayLabel"></p>
+      <h2><span x-text="greet"></span>، <span x-text="name"></span></h2>
+      <p>وضعیت حساب و کارهای پیش‌روی شما در یک نگاه.</p>
+    </div>
+  </section>
+  <nav class="quick-row" aria-label="دسترسی سریع">
+    <a href="/member/requests/?new">{icon:check}<span>ثبت درخواست</span></a>
+    <a href="/member/membership/">{icon:card}<span>کارت عضویت</span></a>
+    <a href="/member/payments/">{icon:wallet}<span>پرداخت‌ها</span></a>
+    <a href="/member/courses/">{icon:cap}<span>ثبت‌نام دوره</span></a>
+  </nav>
+  <!-- STATE -->
+  <section class="member-stats" aria-label="خلاصهٔ حساب" x-show="state !== 'error'">
+    <template x-for="s in stats" :key="s.label"><a class="dashboard-stat-card" :href="s.href"><span class="dashboard-stat-label" x-text="s.label"></span><span class="dashboard-stat-value" :class="{ 'is-small': s.small }" x-text="s.value"></span></a></template>
+  </section>
+  <div class="member-grid" x-show="state === 'ready'" x-cloak>
+    <section class="data-card">
+      <div class="row between"><h3 class="card-title">درخواست‌های اخیر</h3><a class="panel-link" href="/member/requests/">همه</a></div>
+      <ul class="member-list"><template x-for="r in recentRequests" :key="r.id"><li><a class="grow" :href="'/member/requests/?id=' + r.id"><span x-text="r.title"></span><small x-text="date(r.created_at)"></small></a><span class="status-pill" :class="tone(r.status)" x-text="label('request', r.status)"></span></li></template></ul>
+      <p class="muted" x-show="!recentRequests.length">درخواستی ثبت نشده است.</p>
+    </section>
+    <section class="data-card">
+      <div class="row between"><h3 class="card-title">پرداخت‌های اخیر</h3><a class="panel-link" href="/member/payments/">همه</a></div>
+      <ul class="member-list"><template x-for="p in recentPayments" :key="p.id"><li><span class="grow"><b x-text="p.title"></b><small x-text="toman(p.amount)"></small></span><span class="status-pill" :class="tone(p.status)" x-text="label('payment', p.status)"></span></li></template></ul>
+      <p class="muted" x-show="!recentPayments.length">پرداختی ثبت نشده است.</p>
+    </section>
+    <section class="data-card">
+      <div class="row between"><h3 class="card-title">دوره‌ها و رویدادهای پیش‌رو</h3><a class="panel-link" href="/member/events/">همه</a></div>
+      <ul class="member-list"><template x-for="x in offerings" :key="x.id"><li><a class="grow" :href="x.href"><span x-text="x.title"></span><small x-text="date(x.date) + ' · ' + digits(x.time || '')"></small></a></li></template></ul>
+      <p class="muted" x-show="!offerings.length">ثبت‌نام پیش‌رویی ندارید. <a class="panel-link" href="/member/courses/">دوره‌ها را ببینید</a></p>
+    </section>
+    <section class="data-card">
+      <div class="row between"><h3 class="card-title">اعلان‌ها و پیام‌های جدید</h3><a class="panel-link" href="/member/notifications/">همه</a></div>
+      <ul class="member-list"><template x-for="n in news" :key="n.key"><li><a class="grow" :href="n.href"><span x-text="n.title"></span><small x-text="date(n.at)"></small></a></li></template></ul>
+      <p class="muted" x-show="!news.length">مورد خوانده‌نشده‌ای ندارید.</p>
+    </section>
+    <section class="data-card">
+      <div class="row between"><h3 class="card-title">نزدیک در تقویم شما</h3><a class="panel-link" href="/member/calendar/">تقویم</a></div>
+      <ul class="member-list"><template x-for="x in near" :key="x.id"><li><span class="dot" :class="'dot-' + x.type"></span><a class="grow" href="/member/calendar/"><span x-text="x.title"></span><small x-text="date(x.date)"></small></a></li></template></ul>
+      <p class="muted" x-show="!near.length">در ۳۰ روز آینده موردی نیست.</p>
+    </section>
+  </div>
+</div>

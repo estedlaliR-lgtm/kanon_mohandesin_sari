@@ -1,0 +1,60 @@
+<div class="application-page" x-data="requestsPage">
+  <section class="application-page-intro">
+    <h2 class="application-page-title" x-text="document.body.dataset.title"></h2>
+    <p class="application-page-summary" x-text="document.body.dataset.summary"></p>
+  </section>
+  <p class="notice" :class="'is-' + flash?.kind" role="status" x-show="flash" x-text="flash?.message" x-cloak></p>
+  <!-- STATE -->
+  <section class="data-card">
+    <div class="data-toolbar row">
+      <label class="page-search"><input type="search" x-model="q" placeholder="جست‌وجو در عنوان" aria-label="جست‌وجو در عنوان"></label>
+      <label class="filter-control">نوع<select x-model="type"><option value="">همه</option><template x-for="o in types" :key="o.value"><option :value="o.value" x-text="o.label"></option></template></select></label>
+      <label class="filter-control">وضعیت<select x-model="status"><option value="">همه</option><template x-for="o in statuses" :key="o.value"><option :value="o.value" x-text="o.label"></option></template></select></label>
+      <span class="toolbar-spacer"></span>
+      <button type="button" class="page-button" @click="open()">ثبت درخواست جدید</button>
+    </div>
+    <div class="table-scroll" x-show="state === 'ready' && rows.length">
+      <table class="records-table stack-table">
+        <thead><tr><th>عنوان</th><th>نوع</th><th>تاریخ ثبت</th><th>آخرین به‌روزرسانی</th><th>وضعیت</th><th>عملیات</th></tr></thead>
+        <tbody><template x-for="r in rows" :key="r.id"><tr>
+          <td data-label="عنوان" x-text="r.title"></td><td data-label="نوع" x-text="label('requestType', r.type)"></td>
+          <td data-label="تاریخ ثبت" x-text="date(r.created_at)"></td><td data-label="به‌روزرسانی" x-text="date(r.updated_at)"></td>
+          <td data-label="وضعیت"><span class="status-pill" :class="tone(r.status)" x-text="label('request', r.status)"></span></td>
+          <td data-label="عملیات"><button type="button" class="chip is-small" @click="show(r)" x-text="r.status === 'needs_documents' ? 'مشاهده و اصلاح' : 'جزئیات'"></button></td>
+        </tr></template></tbody>
+      </table>
+    </div>
+    <div class="state-box" x-show="state === 'ready' && !rows.length" x-cloak><strong x-text="q || type || status ? 'نتیجه‌ای با این فیلتر پیدا نشد' : 'هنوز درخواستی ثبت نکرده‌اید'"></strong>برای شروع «ثبت درخواست جدید» را بزنید.</div>
+  </section>
+  <section class="data-card" x-ref="detail" x-show="selected" x-cloak>
+    <div class="row between"><h3 class="card-title" x-text="selected?.title"></h3><button type="button" class="chip is-small" @click="hide()">بستن</button></div>
+    <dl class="kv" style="margin-top:14px">
+      <div><dt>نوع</dt><dd x-text="label('requestType', selected?.type) + (selected?.subtype ? ' — ' + selected.subtype : '')"></dd></div>
+      <div><dt>وضعیت</dt><dd x-text="label('request', selected?.status)"></dd></div>
+      <div><dt>تاریخ ثبت</dt><dd x-text="date(selected?.created_at)"></dd></div>
+      <div><dt>آخرین به‌روزرسانی</dt><dd x-text="date(selected?.updated_at)"></dd></div>
+      <template x-if="selected?.recipient"><div><dt>خطاب به</dt><dd x-text="selected.recipient"></dd></div></template>
+      <div><dt>شرح</dt><dd x-text="selected?.body"></dd></div>
+      <div><dt>پاسخ و توضیح مدیر</dt><dd x-text="selected?.reply || 'هنوز پاسخی ثبت نشده است.'"></dd></div>
+    </dl>
+    <h4>پیوست‌ها</h4>
+    <ul class="member-list"><template x-for="(a, i) in selected?.attachments || []" :key="i"><li><span class="grow" x-text="a.name"></span><span class="muted" x-text="size(a.size)"></span><a class="panel-link" x-show="safeUrl(a.url)" :href="safeUrl(a.url)">دریافت</a></li></template></ul>
+    <p class="muted" x-show="!selected?.attachments?.length">پیوستی ندارد.</p>
+    <template x-if="selected?.status === 'needs_documents'"><form class="standard-form" @submit.prevent="submitFix()" novalidate>
+      <h4>تکمیل یا اصلاح اطلاعات</h4>
+      <div x-data="{ get formFields() { return fixFields } }"><!-- FIELDS --></div>
+      <p class="notice" :class="'is-' + result?.kind" role="status" x-show="result" x-text="result?.message" x-cloak></p>
+      <div class="form-actions"><button type="submit" class="page-button" :disabled="busy">ارسال اصلاحیه</button></div>
+    </form></template>
+  </section>
+  <dialog class="admin-dialog" x-ref="newDialog">
+    <form class="standard-form" @submit.prevent="submit()" novalidate>
+      <h2>ثبت درخواست جدید</h2>
+      <label class="form-field">نوع درخواست *<select x-model="formType" @change="changeType()"><option value="">انتخاب کنید</option><template x-for="o in types" :key="o.value"><option :value="o.value" x-text="o.label" :selected="o.value === formType"></option></template></select></label>
+      <p class="muted">تاریخ ثبت به‌صورت خودکار درج می‌شود.</p>
+      <div x-data="{ get formFields() { return fields } }"><!-- FIELDS --></div>
+      <p class="notice" :class="'is-' + result?.kind" role="status" x-show="result" x-text="result?.message" x-cloak></p>
+      <div class="form-actions"><button type="submit" class="page-button" :disabled="busy">ثبت درخواست</button><button type="button" class="page-button page-button-quiet" @click="$refs.newDialog.close()">بستن</button></div>
+    </form>
+  </dialog>
+</div>

@@ -1,0 +1,22 @@
+import '@fontsource/vazirmatn/400.css';
+import '@fontsource/vazirmatn/500.css';
+import '@fontsource/vazirmatn/600.css';
+import '@fontsource/vazirmatn/700.css';
+import '@fontsource/vazirmatn/800.css';
+import '../css/tailwind.css';
+import '../css/styles.css';
+import '../css/header.css';
+import '../css/dashboard.css';
+import '../css/admin.css';
+import Alpine from 'alpinejs';
+import { initApi } from './api.js';
+import { registerShell } from './shell.js';
+import { registerDashboard } from './dashboard.js';
+import { registerPages } from './pages.js';
+
+await initApi();
+registerShell(Alpine);
+registerDashboard(Alpine);
+registerPages(Alpine);
+window.Alpine = Alpine;
+Alpine.start();

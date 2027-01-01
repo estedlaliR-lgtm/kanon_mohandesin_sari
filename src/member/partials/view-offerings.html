@@ -1,0 +1,49 @@
+<div class="application-page" x-data="offeringsPage">
+  <section class="application-page-intro">
+    <h2 class="application-page-title" x-text="document.body.dataset.title"></h2>
+    <p class="application-page-summary" x-text="document.body.dataset.summary"></p>
+  </section>
+  <p class="notice" :class="'is-' + flash?.kind" role="status" x-show="flash" x-text="flash?.message" x-cloak></p>
+  <!-- STATE -->
+  <section class="data-card">
+    <div class="chip-row" role="tablist"><template x-for="(l, k) in tabs" :key="k"><button type="button" class="chip" role="tab" :aria-selected="tab === k" :class="{ 'is-active': tab === k }" @click="tab = k" x-text="l"></button></template></div>
+    <div class="offer-grid" x-show="state === 'ready'">
+      <template x-for="o in rows" :key="o.id"><article class="offer-card">
+        <h3 x-text="o.title"></h3>
+        <p x-text="date(o.start_date) + ' · ساعت ' + digits(o.time) + ' · ' + o.location"></p>
+        <p x-text="'هزینه: ' + toman(o.fee) + (o.remaining != null ? ' · ظرفیت باقی‌مانده: ' + fa(o.remaining) : '')"></p>
+        <p class="notice" x-show="o.notice" x-text="o.notice"></p>
+        <div class="row">
+          <span class="status-pill" x-show="o.registration" :class="tone(o.registration?.status)" x-text="label('registration', o.registration?.status)"></span>
+          <span class="muted" x-show="blocked(o)" x-text="blocked(o)"></span>
+          <button type="button" class="chip is-small" @click="open(o)" x-text="!registered(o) && !blocked(o) ? 'جزئیات و ثبت‌نام' : 'جزئیات'"></button>
+        </div>
+      </article></template>
+    </div>
+    <div class="state-box" x-show="state === 'ready' && !rows.length" x-cloak><strong>موردی برای نمایش نیست</strong><button type="button" class="chip" x-show="tab !== 'open'" @click="tab = 'open'" x-text="'مشاهدهٔ ' + tabs.open"></button></div>
+  </section>
+  <dialog class="admin-dialog" x-ref="detail">
+    <h2 x-text="selected?.title"></h2>
+    <p class="notice" x-show="selected?.notice" x-text="selected?.notice"></p>
+    <p x-text="selected?.description"></p>
+    <dl class="kv">
+      <template x-if="selected?.teacher"><div><dt>مدرس</dt><dd x-text="selected.teacher"></dd></div></template>
+      <div><dt>تاریخ و ساعت</dt><dd x-text="date(selected?.start_date) + ' — ' + digits(selected?.time)"></dd></div>
+      <div><dt>محل یا شیوهٔ برگزاری</dt><dd x-text="selected?.location"></dd></div>
+      <div><dt>ظرفیت / باقی‌مانده</dt><dd x-text="selected?.capacity ? fa(selected.capacity) + ' / ' + fa(selected.remaining) : '—'"></dd></div>
+      <div><dt>هزینه</dt><dd x-text="toman(selected?.fee)"></dd></div>
+      <div><dt>مهلت ثبت‌نام</dt><dd x-text="date(selected?.deadline)"></dd></div>
+      <div><dt>شرایط ثبت‌نام</dt><dd x-text="selected?.conditions || 'ندارد'"></dd></div>
+      <div><dt>وضعیت ثبت‌نام من</dt><dd x-text="selected?.registration ? label('registration', selected.registration.status) : 'ثبت‌نام نکرده‌اید'"></dd></div>
+      <template x-if="selected?.fee && registered(selected)"><div><dt>پرداخت</dt><dd><a class="panel-link" href="/member/payments/">مشاهدهٔ وضعیت در پرداخت‌ها</a></dd></div></template>
+    </dl>
+    <p class="muted" style="margin-top:12px" x-show="registered(selected) && !canCancel(selected) && selected?.registration?.status !== 'completed'">لغو این ثبت‌نام طبق قواعد مجاز نیست.</p>
+    <p class="notice" :class="'is-' + flash?.kind" x-show="flash" x-text="flash?.message" role="status"></p>
+    <div class="form-actions">
+      <button type="button" class="page-button" x-show="selected && !registered(selected)" :disabled="busy || !!blocked(selected)" @click="register(selected)" x-text="blocked(selected) || 'ثبت‌نام'"></button>
+      <button type="button" class="page-button page-button-quiet" x-show="canCancel(selected)" @click="cancel(selected)">لغو ثبت‌نام</button>
+      <template x-if="selected?.registration?.status === 'completed'"><span class="row"><a class="page-button" x-show="safeUrl(selected.registration.certificate_url)" :href="safeUrl(selected.registration.certificate_url)">دریافت گواهی</a><button type="button" class="page-button" disabled x-show="!safeUrl(selected.registration.certificate_url)">گواهی صادر نشده</button></span></template>
+      <button type="button" class="page-button page-button-quiet" @click="$refs.detail.close()">بستن</button>
+    </div>
+  </dialog>
+</div>

@@ -1,0 +1,25 @@
+<div class="application-page" x-data="formPage(document.body.dataset.key)">
+  <p class="demo-flag" x-show="$store.app.demo" x-cloak>داده آزمایشی — تغییرات ذخیره نمی‌شوند</p>
+  <section class="application-page-intro">
+    <p class="application-page-kicker" x-text="document.body.dataset.kicker"></p>
+    <h2 class="application-page-title" x-text="id ? 'ویرایش' + ' — ' + document.body.dataset.title.replace('افزودن ', '') : document.body.dataset.title"></h2>
+    <p class="application-page-summary" x-text="document.body.dataset.summary"></p>
+  </section>
+  <section class="data-card">
+    <div class="chip-row" x-show="Object.keys(cfg.tabs).length > 1"><template x-for="(t, k) in cfg.tabs" :key="k"><a class="chip" :class="{ 'is-active': tab === k }" :href="'?view=' + k" x-text="t.label"></a></template></div>
+    <p class="notice" x-show="!$store.app.connected" x-cloak>آماده اتصال: فرم اعتبارسنجی می‌شود اما تا اتصال بک‌اند چیزی ذخیره نمی‌شود.</p>
+    <div class="state-box" x-show="state === 'loading'"><span class="state-spinner"></span>در حال بارگذاری…</div>
+    <div class="state-box is-error" x-show="state === 'error'" x-cloak><strong>خطا در دریافت داده</strong><span x-text="error"></span></div>
+    <div class="asset-preview" x-show="tabCfg.assets"><figure><img src="/pwa-icons/icon-192.png" alt="نشان فعلی کانون"><figcaption>نشان فعلی</figcaption></figure><figure><img src="/pwa-icons/icon-180.png" alt="آیکون وب‌اپ"><figcaption>آیکون وب‌اپ</figcaption></figure></div>
+    <form class="standard-form" @submit.prevent="submit()" novalidate x-show="state !== 'loading' && state !== 'error'">
+      <div x-data="{ get formFields() { return fields } }"><!-- FIELDS --></div>
+      <p class="notice" style="margin-top:20px" :class="'is-' + result?.kind" role="status" x-show="result" x-text="result?.message"></p>
+      <div class="form-actions">
+        <button type="submit" class="page-button" :disabled="saving || !editable" x-text="saving ? 'در حال ارسال…' : 'ذخیره'"></button>
+        <button type="button" class="page-button page-button-quiet" x-show="cfg.preview" @click="$refs.preview.showModal()">پیش‌نمایش</button>
+        <a class="page-button page-button-quiet" x-show="cfg.back" :href="cfg.back">بازگشت</a>
+      </div>
+    </form>
+  </section>
+  <dialog class="admin-dialog" x-ref="preview"><h2 x-text="values.title || 'بدون عنوان'"></h2><p x-text="values.summary"></p><p style="white-space:pre-wrap" x-text="values.body"></p><div class="form-actions"><button type="button" class="page-button page-button-quiet" @click="$refs.preview.close()">بستن</button></div></dialog>
+</div>

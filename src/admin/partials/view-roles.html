@@ -1,0 +1,15 @@
+<div class="application-page" x-data="rolesPage">
+  <p class="demo-flag" x-show="$store.app.demo" x-cloak>داده آزمایشی</p>
+  <section class="application-page-intro"><p class="application-page-kicker">مدیران و دسترسی‌ها</p><h2 class="application-page-title">نقش‌ها و مجوزها</h2><p class="application-page-summary">مجوزهای هر نقش به‌صورت تفکیک‌شده.</p></section>
+  <p class="security-note">این جدول فقط رابط تعریف مجوز است. تا وقتی سرور مجوزها را اعمال نکند، کنترل دسترسی واقعی وجود ندارد.</p>
+  <section class="data-card">
+    <div class="chip-row"><template x-for="(l, k) in roles" :key="k"><button type="button" class="chip" :aria-pressed="role === k" @click="role = k; flash = null" x-text="l"></button></template></div>
+    <p class="form-hint" style="margin:0 0 16px" x-show="role === 'super_admin'">مدیر ارشد دسترسی کامل دارد.</p>
+    <div class="table-scroll"><table class="records-table permission-table">
+      <thead><tr><th>بخش</th><template x-for="(l, k) in perms" :key="k"><th x-text="l"></th></template></tr></thead>
+      <tbody><template x-for="(ml, m) in modules" :key="m"><tr><td x-text="ml"></td><template x-for="(pl, p) in perms" :key="p"><td><input type="checkbox" :checked="has(m, p)" :disabled="role === 'super_admin'" @change="toggle(m, p)" :aria-label="ml + ' — ' + pl"></td></template></tr></template></tbody>
+    </table></div>
+    <p class="notice" style="margin-top:18px" :class="'is-' + flash?.kind" x-show="flash" x-text="flash?.message" x-cloak></p>
+    <div class="form-actions"><button type="button" class="page-button" :disabled="role === 'super_admin'" @click="save()">ذخیره مجوزها</button></div>
+  </section>
+</div>

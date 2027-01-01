@@ -1,0 +1,22 @@
+<div class="form-grid">
+  <template x-for="f in formFields" :key="f.name">
+    <div class="form-field" :class="{ 'is-wide': f.wide, 'is-check': f.type === 'checkbox' }">
+      <label :for="'f-' + f.name" x-text="f.label + (f.required ? ' *' : '')"></label>
+      <template x-if="f.type === 'textarea'"><textarea :id="'f-' + f.name" :rows="f.rows || 4" x-model="values[f.name]" :aria-invalid="!!errors[f.name]"></textarea></template>
+      <template x-if="f.type === 'select'"><select :id="'f-' + f.name" :aria-invalid="!!errors[f.name]" x-init="$nextTick(() => $el.value = values[f.name])" x-effect="const v = values[f.name]; const n = optionsFor(f).length; $nextTick(() => $el.value = v)" @change="values[f.name] = $el.value">
+        <option value="">انتخاب کنید</option><template x-for="o in optionsFor(f)" :key="o.value"><option :value="o.value" x-text="o.label"></option></template></select></template>
+      <template x-if="f.type === 'checkbox'"><input :id="'f-' + f.name" type="checkbox" x-model="values[f.name]"></template>
+      <template x-if="f.type === 'file'"><input :id="'f-' + f.name" type="file" :accept="f.accept" :multiple="f.multiple" @change="files[f.name] = [...$event.target.files]"></template>
+      <template x-if="f.type === 'media'"><div class="form-actions" style="margin:0"><button :id="'f-' + f.name" type="button" class="page-button page-button-quiet" @click="pickMedia(f.name)">انتخاب از کتابخانه</button><span x-show="values[f.name]" x-text="'فایل انتخاب‌شده: ' + values[f.name]"></span><button type="button" class="page-button page-button-quiet" x-show="values[f.name]" @click="values[f.name] = ''">حذف انتخاب</button></div></template>
+      <template x-if="!['textarea','select','checkbox','file','media'].includes(f.type)"><input :id="'f-' + f.name" :type="['time','password','email','tel','url'].includes(f.type) ? f.type : 'text'" :inputmode="['date','mobile','nationalId','number'].includes(f.type) ? 'numeric' : null" :placeholder="f.type === 'date' ? '۱۴۰۵/۱۰/۰۲' : ''" :autocomplete="f.autocomplete || 'off'" x-model="values[f.name]" :aria-invalid="!!errors[f.name]"></template>
+      <small class="field-error" x-show="errors[f.name]" x-text="errors[f.name]"></small>
+    </div>
+  </template>
+</div>
+<dialog class="admin-dialog" data-media-dialog aria-label="انتخاب تصویر">
+  <h2>کتابخانه رسانه</h2>
+  <div class="state-box" x-show="mediaState === 'disconnected'">آماده اتصال: کتابخانه پس از اتصال به بک‌اند فعال می‌شود.</div>
+  <div class="state-box" x-show="mediaState === 'ready' && !mediaItems.length">تصویری بارگذاری نشده است.</div>
+  <div class="media-grid"><template x-for="m in mediaItems" :key="m.id"><button type="button" class="media-card" @click="chooseMedia(m.id)"><img :src="m.url" :alt="m.name"><b x-text="m.name"></b></button></template></div>
+  <div class="form-actions"><button type="button" class="page-button page-button-quiet" @click="$el.closest('dialog').close()">بستن</button></div>
+</dialog>

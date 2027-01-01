@@ -1,0 +1,4 @@
+/* فقط کلاس‌های استفاده‌شده در پنل مدیریت (جدا از output.css سایت عمومی) */
+@import "tailwindcss" source(none);
+@source "../partials";
+@source "../vite-plugin.mjs";

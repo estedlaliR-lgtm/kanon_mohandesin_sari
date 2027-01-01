@@ -1,0 +1,33 @@
+<article class="dashboard-panel dashboard-calendar-panel">
+  <div class="dashboard-panel-heading">
+    <div class="dashboard-panel-heading-main"><span class="dashboard-section-icon">{icon:calendar}</span><div><h2 class="dashboard-section-title">تقویم سازمانی</h2><p class="dashboard-section-subtitle">برنامه‌ها و رویدادهای کانون</p></div></div>
+    <button type="button" class="chip calendar-today" @click="goToday()">امروز</button>
+  </div>
+  <div class="dashboard-calendar-nav">
+    <button type="button" @click="previousMonth()" aria-label="ماه قبل">{icon:right}</button>
+    <span class="dashboard-calendar-month" x-text="calendarMonthLabel" aria-live="polite"></span>
+    <button type="button" @click="nextMonth()" aria-label="ماه بعد">{icon:left}</button>
+  </div>
+  <div class="dashboard-calendar-grid dashboard-calendar-weekdays" aria-hidden="true">
+    <span class="dashboard-calendar-weekday">ش</span><span class="dashboard-calendar-weekday">ی</span><span class="dashboard-calendar-weekday">د</span><span class="dashboard-calendar-weekday">س</span><span class="dashboard-calendar-weekday">چ</span><span class="dashboard-calendar-weekday">پ</span><span class="dashboard-calendar-weekday">ج</span>
+  </div>
+  <div class="dashboard-calendar-grid dashboard-calendar-days">
+    <template x-for="cell in calendarCells" :key="cell.key">
+      <span class="dashboard-calendar-cell">
+        <span class="dashboard-calendar-empty" x-show="cell.empty" aria-hidden="true"></span>
+        <button class="dashboard-calendar-day" type="button" x-show="!cell.empty" @click="selected = cell.key" :class="{ 'is-today': cell.isToday, 'is-selected': selected === cell.key }" :aria-current="cell.isToday ? 'date' : null" :aria-pressed="selected === cell.key" :aria-label="cell.label"><span x-text="cell.day"></span><i class="dashboard-calendar-dot" x-show="cell.hasEvent" aria-hidden="true"></i></button>
+      </span>
+    </template>
+  </div>
+  <div class="dashboard-events" aria-live="polite">
+    <h3 class="dashboard-events-heading" x-text="selectedLabel"></h3>
+    <template x-for="event in selectedEvents" :key="event.id">
+      <div class="dashboard-event"><span class="dashboard-event-dot" aria-hidden="true"></span>
+        <div class="dashboard-event-copy"><p class="dashboard-event-title" x-text="event.title"></p><p class="dashboard-event-meta"><span x-text="(event.start_time || '').replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d])"></span> <span x-text="event.location || ''"></span> · <a :href="'/admin/events/create/?id=' + event.id">مشاهده جزئیات</a></p></div>
+      </div>
+    </template>
+    <p class="dashboard-no-events" x-show="calState === 'ready' && selectedEvents.length === 0">برای این روز رویدادی ثبت نشده است.</p>
+    <p class="dashboard-no-events" x-show="calState === 'disconnected'">آماده اتصال: رویدادها پس از اتصال به بک‌اند نمایش داده می‌شوند.</p>
+    <p class="dashboard-no-events" x-show="calState === 'error'" x-text="calError"></p>
+  </div>
+</article>

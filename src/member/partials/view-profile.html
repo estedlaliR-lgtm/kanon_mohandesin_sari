@@ -1,0 +1,36 @@
+<div class="application-page" x-data="profilePage">
+  <section class="application-page-intro">
+    <h2 class="application-page-title" x-text="document.body.dataset.title"></h2>
+    <p class="application-page-summary" x-text="document.body.dataset.summary"></p>
+  </section>
+  <p class="notice" :class="'is-' + flash?.kind" role="status" x-show="flash" x-text="flash?.message" x-cloak></p>
+  <!-- STATE -->
+  <template x-if="state === 'ready' || state === 'disconnected'"><div class="stack">
+    <section class="data-card">
+      <div class="row">
+        <span class="member-avatar"><img x-show="data.profile?.avatar_url" :src="safeImg(data.profile?.avatar_url)" alt="تصویر پروفایل"><span x-show="!data.profile?.avatar_url">{icon:user}</span></span>
+        <label class="form-field">تصویر پروفایل (تا ۱ مگابایت)<input type="file" accept="image/jpeg,image/png,image/webp" @change="pickAvatar($event)" :disabled="state !== 'ready'"></label>
+      </div>
+      <p class="notice is-error" x-show="avatarError" x-text="avatarError"></p>
+    </section>
+    <section class="data-card">
+      <h3 class="card-title">اطلاعات هویتی</h3>
+      <p class="card-subtitle">این موارد فقط با تأیید مدیر تغییر می‌کنند.</p>
+      <dl class="kv" style="margin-top:14px">
+        <div><dt>نام</dt><dd x-text="data.profile?.first_name || '---'"></dd></div>
+        <div><dt>نام خانوادگی</dt><dd x-text="data.profile?.last_name || '---'"></dd></div>
+        <div><dt>کد ملی</dt><dd x-text="data.profile?.national_id || '---'"></dd></div>
+        <div><dt>تاریخ تولد</dt><dd x-text="data.profile?.birth_date ? date(data.profile.birth_date) : 'ثبت نشده'"></dd></div>
+      </dl>
+      <div class="form-actions"><a class="page-button page-button-quiet" href="/member/requests/?new=correction">درخواست اصلاح اطلاعات هویتی</a></div>
+    </section>
+    <section class="data-card">
+      <form class="standard-form" @submit.prevent="save()" novalidate>
+        <template x-for="g in groups" :key="g.title"><div><h3 class="form-group-title" x-text="g.title"></h3><div x-data="{ get formFields() { return g.fields } }"><!-- FIELDS --></div></div></template>
+        <p class="notice" x-show="dirty" x-cloak>تغییرات ذخیره‌نشده دارید.</p>
+        <p class="notice" :class="'is-' + result?.kind" role="status" x-show="result" x-text="result?.message" x-cloak></p>
+        <div class="form-actions"><button type="submit" class="page-button" :disabled="busy">ذخیره</button><button type="button" class="page-button page-button-quiet" @click="cancel()" :disabled="!dirty">انصراف از ویرایش</button></div>
+      </form>
+    </section>
+  </div></template>
+</div>

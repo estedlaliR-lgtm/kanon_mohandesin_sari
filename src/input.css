@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+/* فایل‌های پنل مدیریت CSS جداگانه دارند و نباید وارد output.css سایت شوند. */
+@source not "./admin";
+@source not "../admin";
+@source not "./member";
+@source not "../member";
+
 @theme {
   --color-primary: #344F73;
   --color-navy: #293470;
