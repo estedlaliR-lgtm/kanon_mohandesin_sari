@@ -21,8 +21,8 @@ async function request(method, path, body) {
   const isForm = body instanceof FormData;
   const headers = { Accept: 'application/json' };
   if (body && !isForm) headers['Content-Type'] = 'application/json';
-  const csrf = document.cookie.match(/(?:^|;\s*)csrftoken=([^;]+)/);
-  if (csrf && method !== 'GET') headers['X-CSRFToken'] = decodeURIComponent(csrf[1]);
+  const csrf = document.cookie.match(/(?:^|;\s*)XSRF-TOKEN=([^;]+)/);
+  if (csrf && method !== 'GET') headers['X-XSRF-TOKEN'] = decodeURIComponent(csrf[1]);
   const res = await fetch(new URL(BASE + path, location.origin), { method, headers, credentials: 'include', body: body ? (isForm ? body : JSON.stringify(body)) : undefined });
   let data = null;
   if (res.status !== 204) { try { data = await res.json(); } catch { if (res.ok) throw new Error('پاسخ سرور قابل خواندن نیست.'); } }
